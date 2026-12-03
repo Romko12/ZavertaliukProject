@@ -121,9 +121,6 @@
   <data name="image-Photoroom" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\image-Photoroom.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Spooky Pixel Panoramas - 1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Spooky Pixel Panoramas - 1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Gemini_Generated_Image_lnjuwilnjuwilnju" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Gemini_Generated_Image_lnjuwilnjuwilnju.jfif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -132,9 +129,6 @@
   </data>
   <data name="resized_984x493" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\resized_984x493.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Spooky Pixel Panoramas - 3" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Spooky Pixel Panoramas - 3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Gemini_Generated_Image_q29xofq29xofq29x" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Gemini_Generated_Image_q29xofq29xofq29x.jfif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

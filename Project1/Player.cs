@@ -15,10 +15,10 @@ namespace Project1
         private int HpotionCount = 0;
         private int DpotionCount = 0;
         private Boolean shieldEquipped = false;
-        private int Weapon;
-        private int Armor;
-        public List<int> itemInv = new List<int> {0, 0, 0, 0, 0, 0};
-
+        public int armorEquippedIndex;
+        public int swordEquippedIndex;
+        public List<int> itemInv = new List<int> {0, 0, 0, 0, 0, 0, 0};
+        public List<int> enemiesDeferated = new List<int> {0, 0, 0, 0, 0};
         public Player(string name) : base(name, 0)
         {
 
@@ -74,7 +74,6 @@ namespace Project1
         {
             shieldEquipped = true;
         }
-
     }
-}
+ }
 

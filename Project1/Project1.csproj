@@ -69,6 +69,12 @@
     <Compile Include="Pages\FightPage.Designer.cs">
       <DependentUpon>FightPage.cs</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Inventory user controls\ItemSlot.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Inventory user controls\ItemSlot.Designer.cs">
+      <DependentUpon>ItemSlot.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pages\InventoryPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -97,6 +103,12 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Entities\shopItems\ShieldItem.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\console.cs" />
     <Compile Include="Services\GenerateItems.cs" />
     <Compile Include="Services\GenerateEnemies.cs" />
     <EmbeddedResource Include="Form1.resx">
@@ -107,6 +119,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\FightPage.resx">
       <DependentUpon>FightPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Inventory user controls\ItemSlot.resx">
+      <DependentUpon>ItemSlot.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\InventoryPage.resx">
       <DependentUpon>InventoryPage.cs</DependentUpon>
@@ -122,14 +137,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -142,12 +152,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Spooky Pixel Panoramas - 1.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Spooky Pixel Panoramas - 3.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\origbig.png" />

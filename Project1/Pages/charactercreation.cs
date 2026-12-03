@@ -5,23 +5,26 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.ExceptionServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Project1;
+using Project1.Entities.shopItems;
+using Project1.Pages;
 
 namespace Project1.Pages
 {
     public partial class charactercreation : UserControl
     {
         Form1 mainForm;
-        public charactercreation(Form1 mainForm)
+        Player player;
+        public charactercreation(Form1 mainForm, Player player)
         {
             InitializeComponent();
             this.mainForm = mainForm;
+            this.player = player;
         }
-        public int playerIMGVar = 0;
-
         private void button1_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox1.Text))
@@ -32,19 +35,21 @@ namespace Project1.Pages
 
             if (PlayerImgVarRadioButton1.Checked)
             {
-                playerIMGVar = 1;
+                this.mainForm.playerImgVar = 1;
             }
             else if (PlayerImgVarRadioButton2.Checked)
             {
-                playerIMGVar = 2;
+                this.mainForm.playerImgVar = 2;
             }
             else
             {
-                MessageBox.Show("Please select a class");
+                MessageBox.Show("Please select a skin");
                 return;
             }
-
-            this.mainForm.player = new Player(textBox1.Text);
+            this.mainForm.player.SetName(textBox1.Text);
+            this.mainForm.MoneyCounterLabel.Text = this.mainForm.player.getMoney().ToString();
+            this.mainForm.Item1CounterLabel.Text = this.mainForm.player.getHPotionCount().ToString();
+            this.mainForm.Item2CounterLabel.Text = this.mainForm.player.getDPotionCount().ToString();
             MessageBox.Show("First, choose ur loadout ");
             this.mainForm.panelContent.Controls.Clear();
             this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
@@ -52,3 +57,6 @@ namespace Project1.Pages
         }
     }
 }
+
+    
+

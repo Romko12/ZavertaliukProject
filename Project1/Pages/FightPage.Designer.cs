@@ -28,61 +28,75 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.enemyHpChangeLabel = new System.Windows.Forms.Label();
-            this.playerHpChangeLabel = new System.Windows.Forms.Label();
-            this.PlayerHpChangePictureBox = new System.Windows.Forms.PictureBox();
-            this.EnemyHpChangePictureBox = new System.Windows.Forms.PictureBox();
+            this.progressBar1 = new System.Windows.Forms.ProgressBar();
+            this.progressBar2 = new System.Windows.Forms.ProgressBar();
+            this.LowDamageButton = new System.Windows.Forms.Button();
+            this.HightDamageButton = new System.Windows.Forms.Button();
+            this.Potion1Button = new System.Windows.Forms.Button();
+            this.Potion2Button = new System.Windows.Forms.Button();
             this.EnemyPictureBox = new System.Windows.Forms.PictureBox();
             this.PlayerPictureBox = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.progressBar1 = new System.Windows.Forms.ProgressBar();
-            this.progressBar2 = new System.Windows.Forms.ProgressBar();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.PlayerHpChangePictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.EnemyHpChangePictureBox)).BeginInit();
+            this.richTextBox = new System.Windows.Forms.RichTextBox();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.EnemyPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PlayerPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
-            // enemyHpChangeLabel
+            // progressBar1
             // 
-            this.enemyHpChangeLabel.AutoSize = true;
-            this.enemyHpChangeLabel.Font = new System.Drawing.Font("Rockwell", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.enemyHpChangeLabel.Location = new System.Drawing.Point(671, 65);
-            this.enemyHpChangeLabel.Name = "enemyHpChangeLabel";
-            this.enemyHpChangeLabel.Size = new System.Drawing.Size(82, 27);
-            this.enemyHpChangeLabel.TabIndex = 5;
-            this.enemyHpChangeLabel.Text = "label1";
+            this.progressBar1.Location = new System.Drawing.Point(25, 12);
+            this.progressBar1.Name = "progressBar1";
+            this.progressBar1.Size = new System.Drawing.Size(199, 32);
+            this.progressBar1.TabIndex = 8;
             // 
-            // playerHpChangeLabel
+            // progressBar2
             // 
-            this.playerHpChangeLabel.AutoSize = true;
-            this.playerHpChangeLabel.Font = new System.Drawing.Font("Rockwell", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.playerHpChangeLabel.Location = new System.Drawing.Point(239, 65);
-            this.playerHpChangeLabel.Name = "playerHpChangeLabel";
-            this.playerHpChangeLabel.Size = new System.Drawing.Size(82, 27);
-            this.playerHpChangeLabel.TabIndex = 6;
-            this.playerHpChangeLabel.Text = "label2";
+            this.progressBar2.Location = new System.Drawing.Point(759, 12);
+            this.progressBar2.Name = "progressBar2";
+            this.progressBar2.Size = new System.Drawing.Size(199, 32);
+            this.progressBar2.TabIndex = 9;
             // 
-            // PlayerHpChangePictureBox
+            // LowDamageButton
             // 
-            this.PlayerHpChangePictureBox.Location = new System.Drawing.Point(230, 50);
-            this.PlayerHpChangePictureBox.Name = "PlayerHpChangePictureBox";
-            this.PlayerHpChangePictureBox.Size = new System.Drawing.Size(100, 50);
-            this.PlayerHpChangePictureBox.TabIndex = 7;
-            this.PlayerHpChangePictureBox.TabStop = false;
+            this.LowDamageButton.Location = new System.Drawing.Point(25, 440);
+            this.LowDamageButton.Name = "LowDamageButton";
+            this.LowDamageButton.Size = new System.Drawing.Size(43, 40);
+            this.LowDamageButton.TabIndex = 10;
+            this.LowDamageButton.Text = "button1";
+            this.LowDamageButton.UseVisualStyleBackColor = true;
+            this.LowDamageButton.Click += new System.EventHandler(this.LowDamageButton_Click);
             // 
-            // EnemyHpChangePictureBox
+            // HightDamageButton
             // 
-            this.EnemyHpChangePictureBox.Location = new System.Drawing.Point(653, 50);
-            this.EnemyHpChangePictureBox.Name = "EnemyHpChangePictureBox";
-            this.EnemyHpChangePictureBox.Size = new System.Drawing.Size(100, 50);
-            this.EnemyHpChangePictureBox.TabIndex = 4;
-            this.EnemyHpChangePictureBox.TabStop = false;
+            this.HightDamageButton.Location = new System.Drawing.Point(74, 440);
+            this.HightDamageButton.Name = "HightDamageButton";
+            this.HightDamageButton.Size = new System.Drawing.Size(43, 40);
+            this.HightDamageButton.TabIndex = 11;
+            this.HightDamageButton.Text = "button2";
+            this.HightDamageButton.UseVisualStyleBackColor = true;
+            this.HightDamageButton.Click += new System.EventHandler(this.HightDamageButton_Click);
+            // 
+            // Potion1Button
+            // 
+            this.Potion1Button.Location = new System.Drawing.Point(132, 440);
+            this.Potion1Button.Name = "Potion1Button";
+            this.Potion1Button.Size = new System.Drawing.Size(43, 40);
+            this.Potion1Button.TabIndex = 12;
+            this.Potion1Button.Text = "button3";
+            this.Potion1Button.UseVisualStyleBackColor = true;
+            this.Potion1Button.Click += new System.EventHandler(this.Potion1Button_Click);
+            // 
+            // Potion2Button
+            // 
+            this.Potion2Button.Location = new System.Drawing.Point(181, 440);
+            this.Potion2Button.Name = "Potion2Button";
+            this.Potion2Button.Size = new System.Drawing.Size(43, 40);
+            this.Potion2Button.TabIndex = 13;
+            this.Potion2Button.Text = "button4";
+            this.Potion2Button.UseVisualStyleBackColor = true;
+            this.Potion2Button.Click += new System.EventHandler(this.Potion2Button_Click);
             // 
             // EnemyPictureBox
             // 
@@ -110,70 +124,37 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // progressBar1
+            // richTextBox
             // 
-            this.progressBar1.Location = new System.Drawing.Point(25, 12);
-            this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(199, 32);
-            this.progressBar1.TabIndex = 8;
+            this.richTextBox.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.richTextBox.Location = new System.Drawing.Point(364, 50);
+            this.richTextBox.Name = "richTextBox";
+            this.richTextBox.Size = new System.Drawing.Size(258, 367);
+            this.richTextBox.TabIndex = 15;
+            this.richTextBox.Text = "";
             // 
-            // progressBar2
+            // label1
             // 
-            this.progressBar2.Location = new System.Drawing.Point(759, 12);
-            this.progressBar2.Name = "progressBar2";
-            this.progressBar2.Size = new System.Drawing.Size(199, 32);
-            this.progressBar2.TabIndex = 9;
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(25, 440);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(43, 40);
-            this.button1.TabIndex = 10;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            this.button2.Location = new System.Drawing.Point(74, 440);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(43, 40);
-            this.button2.TabIndex = 11;
-            this.button2.Text = "button2";
-            this.button2.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            this.button3.Location = new System.Drawing.Point(132, 440);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(43, 40);
-            this.button3.TabIndex = 12;
-            this.button3.Text = "button3";
-            this.button3.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            this.button4.Location = new System.Drawing.Point(181, 440);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(43, 40);
-            this.button4.TabIndex = 13;
-            this.button4.Text = "button4";
-            this.button4.UseVisualStyleBackColor = true;
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Rockwell", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(443, 50);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(104, 27);
+            this.label1.TabIndex = 16;
+            this.label1.Text = "Console";
             // 
             // FightPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.richTextBox);
+            this.Controls.Add(this.Potion2Button);
+            this.Controls.Add(this.Potion1Button);
+            this.Controls.Add(this.HightDamageButton);
+            this.Controls.Add(this.LowDamageButton);
             this.Controls.Add(this.progressBar2);
             this.Controls.Add(this.progressBar1);
-            this.Controls.Add(this.playerHpChangeLabel);
-            this.Controls.Add(this.PlayerHpChangePictureBox);
-            this.Controls.Add(this.enemyHpChangeLabel);
-            this.Controls.Add(this.EnemyHpChangePictureBox);
             this.Controls.Add(this.EnemyPictureBox);
             this.Controls.Add(this.PlayerPictureBox);
             this.Controls.Add(this.pictureBox1);
@@ -181,8 +162,6 @@
             this.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
             this.Name = "FightPage";
             this.Size = new System.Drawing.Size(984, 493);
-            ((System.ComponentModel.ISupportInitialize)(this.PlayerHpChangePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.EnemyHpChangePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.EnemyPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PlayerPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -196,15 +175,13 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox PlayerPictureBox;
         private System.Windows.Forms.PictureBox EnemyPictureBox;
-        private System.Windows.Forms.PictureBox EnemyHpChangePictureBox;
-        private System.Windows.Forms.Label enemyHpChangeLabel;
-        private System.Windows.Forms.Label playerHpChangeLabel;
-        private System.Windows.Forms.PictureBox PlayerHpChangePictureBox;
         private System.Windows.Forms.ProgressBar progressBar1;
         private System.Windows.Forms.ProgressBar progressBar2;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button LowDamageButton;
+        private System.Windows.Forms.Button HightDamageButton;
+        private System.Windows.Forms.Button Potion1Button;
+        private System.Windows.Forms.Button Potion2Button;
+        private System.Windows.Forms.RichTextBox richTextBox;
+        private System.Windows.Forms.Label label1;
     }
 }

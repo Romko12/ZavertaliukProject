@@ -74,6 +74,7 @@
             this.Weapon1Button.TabIndex = 1;
             this.Weapon1Button.Text = "button1";
             this.Weapon1Button.UseVisualStyleBackColor = true;
+            this.Weapon1Button.Click += new System.EventHandler(this.Weapon1Button_Click);
             // 
             // Weapon1PictureBox
             // 
@@ -99,6 +100,7 @@
             this.Weapon2Button.TabIndex = 3;
             this.Weapon2Button.Text = "button2";
             this.Weapon2Button.UseVisualStyleBackColor = true;
+            this.Weapon2Button.Click += new System.EventHandler(this.Weapon2Button_Click);
             // 
             // Weapon3PictureBox
             // 
@@ -116,6 +118,7 @@
             this.Weapon3Button.TabIndex = 5;
             this.Weapon3Button.Text = "button3";
             this.Weapon3Button.UseVisualStyleBackColor = true;
+            this.Weapon3Button.Click += new System.EventHandler(this.Weapon3Button_Click);
             // 
             // Potion1PictureBox
             // 
@@ -133,6 +136,7 @@
             this.Potion1Button.TabIndex = 7;
             this.Potion1Button.Text = "button4";
             this.Potion1Button.UseVisualStyleBackColor = true;
+            this.Potion1Button.Click += new System.EventHandler(this.Potion1Button_Click);
             // 
             // Potion2PictureBox
             // 
@@ -150,6 +154,7 @@
             this.Potion2Button.TabIndex = 9;
             this.Potion2Button.Text = "button5";
             this.Potion2Button.UseVisualStyleBackColor = true;
+            this.Potion2Button.Click += new System.EventHandler(this.Potion2Button_Click);
             // 
             // Armor3PictureBox
             // 
@@ -167,6 +172,7 @@
             this.Armor3Button.TabIndex = 11;
             this.Armor3Button.Text = "button6";
             this.Armor3Button.UseVisualStyleBackColor = true;
+            this.Armor3Button.Click += new System.EventHandler(this.Armor3Button_Click);
             // 
             // Armor2PictureBox
             // 
@@ -184,6 +190,7 @@
             this.Armor2Button.TabIndex = 13;
             this.Armor2Button.Text = "button7";
             this.Armor2Button.UseVisualStyleBackColor = true;
+            this.Armor2Button.Click += new System.EventHandler(this.Armor2Button_Click);
             // 
             // Armor1PictureBox
             // 
@@ -201,6 +208,7 @@
             this.Armor1Button.TabIndex = 15;
             this.Armor1Button.Text = "button8";
             this.Armor1Button.UseVisualStyleBackColor = true;
+            this.Armor1Button.Click += new System.EventHandler(this.Armor1Button_Click);
             // 
             // button9
             // 

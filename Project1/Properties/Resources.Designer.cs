@@ -169,25 +169,5 @@ namespace Project1.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Spooky_Pixel_Panoramas___1 {
-            get {
-                object obj = ResourceManager.GetObject("Spooky Pixel Panoramas - 1", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Spooky_Pixel_Panoramas___3 {
-            get {
-                object obj = ResourceManager.GetObject("Spooky Pixel Panoramas - 3", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
     }
 }

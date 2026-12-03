@@ -1,4 +1,8 @@
-﻿using System;
+﻿using Project1.Entities.enemies;
+using Project1.Entities.shopItems;
+using Project1.Services;
+using Project1.Pages;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,16 +11,147 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using static Project1.Services.GenerateEnemies;
+using static Project1.Services.console;
 namespace Project1.Pages
 {
     public partial class FightPage : UserControl
     {
-        public FightPage()
+        private Player player;
+        private Form1 mainForm;
+        private List<Enemy> enemies = new List<Enemy>();
+        private List<ShopItem> items = new List<ShopItem>();
+
+        public FightPage(Player player, Form1 mainForm)
         {
+            this.player = player;
             InitializeComponent();
+            richTextBox.Text = "\n\n\n";
+
+
+
+            enemies.Add(GenerateEnemy("Enemy1test", 10));
+            enemies.Add(GenerateEnemy("Tank", 20));
+            enemies.Add(GenerateEnemy("Mage", 25));
+            enemies.Add(GenerateEnemy("Tank", 30));
+            enemies.Add(GenerateEnemy("Boss", 50));
+
+
+            items.Add(GenerateItems.GenerateItem("IronArmor", 0, 15));
+            items.Add(GenerateItems.GenerateItem("GoldArmor", 50, 25));
+            items.Add(GenerateItems.GenerateItem("DiamondArmor", 100, 35));
+            items.Add(GenerateItems.GenerateItem("IronSword", 0, 15));
+            items.Add(GenerateItems.GenerateItem("GoldSword", 50, 25));
+            items.Add(GenerateItems.GenerateItem("DiamondSword", 100, 35));
+            items.Add(GenerateItems.GenerateItem("HealingPotion", 15, 20));
+            items.Add(GenerateItems.GenerateItem("DamagePotion", 15, 10));
+
+            this.mainForm = mainForm;
+            
+
+            UpdateUI();
+        }
+        private void PlayerAttack(double damageMultiplier)
+        {
+            player.CheckCritical(this.mainForm, this.mainForm.fightPage.richTextBox);
+            int damage = (int)Math.Round(player.getAttack() * damageMultiplier);
+            enemies[mainForm.mapPage.GetMapEnemyVal()].decreaseHp(damage);
+            this.mainForm.console.writeDamage(richTextBox, 1, damage);
+            if (enemies[mainForm.mapPage.GetMapEnemyVal()].getHp() <= 0)
+            {
+                // player.increaseMoney(enemies[0].getReward());
+                player.enemiesDeferated[mainForm.mapPage.GetMapEnemyVal()] = 1;
+                if (enemies.Count == 0)
+                {
+                    MessageBox.Show("You have defeated all enemies!");
+                    this.mainForm.panelContent.Controls.Add(this.mainForm.homePage);
+                }
+            }
+            else
+            {
+                enemies[mainForm.mapPage.GetMapEnemyVal()].CheckCritical(this.mainForm, this.mainForm.fightPage.richTextBox);
+                enemies[mainForm.mapPage.GetMapEnemyVal()].checkEnemyRandomMove(this.mainForm.fightPage.richTextBox, enemies[mainForm.mapPage.GetMapEnemyVal()], player, mainForm);
+                int enemyDamage = enemies[mainForm.mapPage.GetMapEnemyVal()].getAttack();
+                player.decreaseHp(enemyDamage - player.getDefense());
+                this.mainForm.console.writeDamage(richTextBox, 2, enemyDamage);
+                if (player.getHp() <= 0)
+                {
+                    MessageBox.Show("You have been defeated!");
+                    this.mainForm.panelContent.Controls.Add(this.mainForm.homePage);
+                }
+            }
+            UpdateUI();
+        }
+
+        private void LowDamageButton_Click(object sender, EventArgs e)
+        {
+            PlayerAttack(1);
+            UpdateUI();
+        }
+
+        private void HightDamageButton_Click(object sender, EventArgs e)
+        {
+            PlayerAttack(1.5);
+            UpdateUI();
         }
 
 
+
+        public void usePotion(int potionType)
+        {
+            if (potionType == 1 && player.getHPotionCount() > 0)
+            {
+                player.increaseHp(20);
+                player.decreaseHPotionCount(1);
+            }
+            else if (potionType == 2 && player.getDPotionCount() > 0)
+            {
+                player.setAttack(player.getAttack() + 5);
+                player.decreaseDPotionCount(1);
+            }
+            UpdateUI();
+        }
+        private void Potion1Button_Click(object sender, EventArgs e)
+        {
+            usePotion(1);
+            mainForm.console.writeNewLine(richTextBox, "You used a healing potion for 20 HP!", 0);
+            UpdateUI();
+        }
+
+        private void Potion2Button_Click(object sender, EventArgs e)
+        {
+            usePotion(2);
+            mainForm.console.writeNewLine(richTextBox, "You used a damage potion for 5 extra damage!", 0);
+            UpdateUI();
+        }    
+
+        public void UpdateUI()
+        {
+            progressBar1.Value = this.mainForm.player.getHp();
+            progressBar2.Value = enemies[mainForm.mapPage.GetMapEnemyVal()].getHp();
+            player.setDefense(items[player.armorEquippedIndex].GetDefense());
+            player.setAttack(items[player.swordEquippedIndex].GetDamage());
+            if (mainForm.mapPage.GetMapEnemyVal() == 0)
+            {
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(10);
+            }
+            else if (mainForm.mapPage.GetMapEnemyVal() == 1)
+            {
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(20);
+            }
+            else if (mainForm.mapPage.GetMapEnemyVal() == 2)
+            {
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(25);
+            }
+            else if (mainForm.mapPage.GetMapEnemyVal() == 3)
+            {
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(30);
+            }
+            else if (mainForm.mapPage.GetMapEnemyVal() == 4)
+            {
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(50);
+            }
+
+        }
     }
 }

@@ -12,39 +12,83 @@ namespace Project1.Pages
 {
     public partial class MapPage : UserControl
     {
-        public int MapEnemyVal = 0;
-        public MapPage()
+        public int MapEnemyVal;
+        private Form1 mainForm;
+        private Player player;
+
+        public MapPage(Form1 mainForm, Player player)
         {
             InitializeComponent();
             Enemy2Button.Enabled = false;
             Enemy3Button.Enabled = false;
             Enemy4Button.Enabled = false;
             BossButton.Enabled = false;
+            this.mainForm = mainForm;
+            this.player = player;
+            EnableEnemyButtons();
         }
 
         private void Enemy1Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 1;
+            MapEnemyVal = 0;
+            this.mainForm.panelContent.Controls.Clear();
+            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
         }
 
         private void Enemy2Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 2;
+            MapEnemyVal = 1;
+            this.mainForm.panelContent.Controls.Clear();
+            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
         }
 
         private void Enemy3Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 3;
+            MapEnemyVal = 2;
+            this.mainForm.panelContent.Controls.Clear();
+            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
         }
 
         private void Enemy4Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 4;
+            MapEnemyVal = 3;
+            this.mainForm.panelContent.Controls.Clear();
+            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
         }
 
         private void BossButton_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 5;
+            MapEnemyVal = 4;
+            this.mainForm.panelContent.Controls.Clear();
+            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+        }
+
+        public int GetMapEnemyVal() => MapEnemyVal;
+
+        private void EnableEnemyButtons()
+        {
+            if (this.mainForm.player.enemiesDeferated[0] == 1)
+            { 
+                Enemy2Button.Enabled = true;
+            }
+            if (this.mainForm.player.enemiesDeferated[1] == 1)
+            {
+                Enemy3Button.Enabled = true;
+            }
+            if (this.mainForm.player.enemiesDeferated[2] == 1)
+            {
+                Enemy4Button.Enabled = true;
+            }
+            if (this.mainForm.player.enemiesDeferated[3] == 1)
+            {
+                BossButton.Enabled = true;
+            }
+
         }
     }
 }

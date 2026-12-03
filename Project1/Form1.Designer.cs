@@ -67,30 +67,30 @@
             // 
             this.MoneyCounterLabel.AutoSize = true;
             this.MoneyCounterLabel.BackColor = System.Drawing.Color.Transparent;
-            this.MoneyCounterLabel.Location = new System.Drawing.Point(860, 8);
+            this.MoneyCounterLabel.Location = new System.Drawing.Point(892, 8);
             this.MoneyCounterLabel.Name = "MoneyCounterLabel";
-            this.MoneyCounterLabel.Size = new System.Drawing.Size(69, 23);
+            this.MoneyCounterLabel.Size = new System.Drawing.Size(16, 23);
             this.MoneyCounterLabel.TabIndex = 12;
-            this.MoneyCounterLabel.Text = "label4";
+            this.MoneyCounterLabel.Text = "l";
             // 
             // Item2CounterLabel
             // 
             this.Item2CounterLabel.AutoSize = true;
             this.Item2CounterLabel.BackColor = System.Drawing.Color.Transparent;
-            this.Item2CounterLabel.Location = new System.Drawing.Point(679, 9);
+            this.Item2CounterLabel.Location = new System.Drawing.Point(709, 9);
             this.Item2CounterLabel.Name = "Item2CounterLabel";
-            this.Item2CounterLabel.Size = new System.Drawing.Size(69, 23);
+            this.Item2CounterLabel.Size = new System.Drawing.Size(16, 23);
             this.Item2CounterLabel.TabIndex = 10;
-            this.Item2CounterLabel.Text = "label2";
+            this.Item2CounterLabel.Text = "l";
             // 
             // Item1CounterLabel
             // 
             this.Item1CounterLabel.AutoSize = true;
-            this.Item1CounterLabel.Location = new System.Drawing.Point(496, 9);
+            this.Item1CounterLabel.Location = new System.Drawing.Point(529, 8);
             this.Item1CounterLabel.Name = "Item1CounterLabel";
-            this.Item1CounterLabel.Size = new System.Drawing.Size(69, 23);
+            this.Item1CounterLabel.Size = new System.Drawing.Size(16, 23);
             this.Item1CounterLabel.TabIndex = 9;
-            this.Item1CounterLabel.Text = "label1";
+            this.Item1CounterLabel.Text = "l";
             // 
             // Item1PictureBox
             // 
@@ -170,15 +170,15 @@
         #endregion
 
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label MoneyCounterLabel;
-        private System.Windows.Forms.Label Item2CounterLabel;
-        private System.Windows.Forms.Label Item1CounterLabel;
-        private System.Windows.Forms.PictureBox Item1PictureBox;
-        private System.Windows.Forms.PictureBox Item2PictureBox;
-        private System.Windows.Forms.PictureBox MoneyPictureBox;
-        private System.Windows.Forms.Button HomeButton;
         private System.Windows.Forms.PictureBox pictureBox1;
         public System.Windows.Forms.Panel panelContent;
+        public System.Windows.Forms.Label MoneyCounterLabel;
+        public System.Windows.Forms.Label Item2CounterLabel;
+        public System.Windows.Forms.Label Item1CounterLabel;
+        public System.Windows.Forms.PictureBox Item1PictureBox;
+        public System.Windows.Forms.PictureBox Item2PictureBox;
+        public System.Windows.Forms.PictureBox MoneyPictureBox;
+        public System.Windows.Forms.Button HomeButton;
     }
 }
 

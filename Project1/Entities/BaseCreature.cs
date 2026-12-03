@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace Project1.Entities.enemies
 {
@@ -39,19 +40,25 @@ namespace Project1.Entities.enemies
                 Hp = 0;
             }
         }
+        public int getHp() => Hp;
 
 
         public void setDefense(int DefenseValue)
         {
             Defense = DefenseValue;
         }
+        public int getDefense() => Defense;
 
         public void setAttack(int AttackValue)
         {
             Attack = AttackValue;
         }
-        public void CheckCritical()
+
+        public int getAttack() => Attack;
+
+        public void CheckCritical(Form1 mainForm, RichTextBox richTextBox)
         {
+            mainForm.console.writeNewLine(richTextBox, this.GetName() + " performed a critical hit!", 3);
             int chance = random.Next(0, 100);
             if (chance < criticalChance)
             {

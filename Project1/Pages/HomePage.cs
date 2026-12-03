@@ -13,6 +13,8 @@ namespace Project1.Pages
         {
             InitializeComponent();
             this.mainForm = mainForm;
+            this.player = player;
+
         }
         private int varplay = 0;
         private void playButton_Click(object sender, EventArgs e)
@@ -22,12 +24,13 @@ namespace Project1.Pages
             {
                 this.varplay = 1;
                 this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.panelContent.Controls.Add(new charactercreation(this.mainForm));
+                this.mainForm.panelContent.Controls.Add(new charactercreation(this.mainForm, this.player));
             }
             else
             {
                 this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.panelContent.Controls.Add(new MapPage());
+                this.mainForm.mapPage = new MapPage(this.mainForm, this.mainForm.player);
+                this.mainForm.panelContent.Controls.Add(this.mainForm.mapPage);
             }
         }
 

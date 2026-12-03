@@ -19,22 +19,19 @@ namespace Project1.Pages
     {
         Form1 mainForm;
         private Player player;
-        private List<ShopItem> weapons = new List<ShopItem>(); 
+        private readonly List<ShopItem> items = new List<ShopItem>();
         public ShopPage(Form1 mainForm, Player player)
         {
             InitializeComponent();
 
-            weapons.Add(GenerateItems.GenerateItem("IronArmor", 0, 15));
-            weapons.Add(GenerateItems.GenerateItem("GoldArmor", 50, 25));
-            weapons.Add(GenerateItems.GenerateItem("DiamondArmor", 100, 35));
-
-            
-
-            /*this.IronSword = GenerateItems.GenerateItem("IronSword", 0, 15);
-            this.GoldSword = GenerateItems.GenerateItem("GoldSword", 50, 25);
-            this.DiamondSword = GenerateItems.GenerateItem("DiamondSword", 100, 35);
-            this.HealingPotion = GenerateItems.GenerateItem("HealingPotion", 15, 20);
-            this.DamagePotion = GenerateItems.GenerateItem("DamagePotion", 15, 10);*/
+            items.Add(GenerateItems.GenerateItem("IronArmor", 0, 15));
+            items.Add(GenerateItems.GenerateItem("GoldArmor", 50, 25));
+            items.Add(GenerateItems.GenerateItem("DiamondArmor", 100, 35));
+            items.Add(GenerateItems.GenerateItem("IronSword", 0, 15));
+            items.Add(GenerateItems.GenerateItem("GoldSword", 50, 25));
+            items.Add(GenerateItems.GenerateItem("DiamondSword", 100, 35));
+            items.Add(GenerateItems.GenerateItem("HealingPotion", 15, 20));
+            items.Add(GenerateItems.GenerateItem("DamagePotion", 15, 10));
 
             this.player = player;
             this.mainForm = mainForm;
@@ -59,40 +56,75 @@ namespace Project1.Pages
 
         private void LoadVisual()
         {
-            shopVisualsLoader(weapons[0], Armor1Button, 1);
-            shopVisualsLoader(weapons[1], Armor2Button, 2);
-            shopVisualsLoader(weapons[2], Armor3Button, 3);
-
-            /*shopVisualsLoader(IronSword, Weapon1Button, 4);
-            shopVisualsLoader(GoldSword, Weapon2Button, 5);
-            shopVisualsLoader(DiamondSword, Weapon3Button, 6);
-
-            shopVisualsLoader(HealingPotion, Potion1Button, 7);
-            shopVisualsLoader(DamagePotion, Potion2Button, 7);*/
+            shopVisualsLoader(items[0], Armor1Button, 0);
+            shopVisualsLoader(items[1], Armor2Button, 1);
+            shopVisualsLoader(items[2], Armor3Button, 2);
+            shopVisualsLoader(items[3], Weapon1Button, 3);
+            shopVisualsLoader(items[4], Weapon2Button, 4);
+            shopVisualsLoader(items[5], Weapon3Button, 5);
+            shopVisualsLoader(items[6], Potion1Button, 6);
+            shopVisualsLoader(items[7], Potion2Button, 7);
         }
         private void shopVisualsLoader(ShopItem item, Button button, int ItemPlace /*1 - 6*/ )
         {
             if (ItemPlace == 7)
             {
-                button.Text = ("Buy\n" + item.GetPrice() + "$");
+                button.Text = ("Buy" + items[ItemPlace].GetPrice() + "$");
             }
             else
             {
-                if (player.itemInv[ItemPlace] == 0)
+                if (this.mainForm.player.itemInv[ItemPlace] == 0)
                 {
-                    button.Text = ("Buy\n" + item.GetPrice() + "$");
+                    button.Text = "Buy" + item.GetPrice() + "$";
                 }
                 else
                 {
-                    button.Text = ("Owned");
+                    button.Text = "Owned";
                     button.Enabled = false;
                 }
             }
-
-            if (player.getMoney() < item.GetPrice())
+           if (player.getMoney() < item.GetPrice())
                 button.Enabled = false;
+            
 
         }
 
+        private void Armor1Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[0], 0);
+        }
+        private void Armor2Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[1], 1);
+        }
+        private void Armor3Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[2], 2);
+        }
+
+        private void Weapon1Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[3], 3);
+        }
+        private void Weapon2Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[4], 4);
+        }
+        private void Weapon3Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[5], 5);
+        }
+
+
+
+        private void Potion1Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[6], 6);
+        }
+
+        private void Potion2Button_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[7], 7);
+        }
     }
 }

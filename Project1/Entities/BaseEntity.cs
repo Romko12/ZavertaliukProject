@@ -20,6 +20,7 @@ namespace Project1.Entities
         }
          
         public string GetName() => _name;
+        public int GetId() => Id;
         public void SetName(string name) => _name = name;
 
 

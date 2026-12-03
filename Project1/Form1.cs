@@ -1,5 +1,6 @@
 ﻿using Project1.Entities.shopItems;
 using Project1.Pages;
+using Project1.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,32 +10,50 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static Project1.Services.console;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Project1
 {
     public partial class Form1 : Form
     {
-        HomePage homePage = null;  
-        MapPage mapPage = new Pages.MapPage();
-        FightPage fightPage = new Pages.FightPage();
-        InventoryPage inventoryPage;
+        public HomePage homePage = null;
+        public Pages.MapPage mapPage;
+        public Pages.FightPage fightPage;
+        public InventoryPage inventoryPage;
         public Player player;
+        public console console;
+        public ShopPage shoppage;
+        public List<Image> images = new List<Image>();
         Form1 mainForm;
 
+        public int playerImgVar = 0;
         public Form1()
         {
             InitializeComponent();
+            console = new console();
+            List<Player> players = new List<Player>() { new Player("player1") };
+            player = players[0];
             homePage = new HomePage(this, player);
+            MoneyCounterLabel.Text = 0.ToString();
+            Item1CounterLabel.Text = 0.ToString();
+            Item2CounterLabel.Text = 0.ToString();
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(homePage);
             homePage.InvButton2.Enabled = false;
+            MoneyCounterLabel.Text =0.ToString();
+            Item1CounterLabel.Text = 0.ToString();
+            Item2CounterLabel.Text = 0.ToString();
         }
 
         private void HomeButton_Click(object sender, EventArgs e)
         {
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(homePage);
+            if (this.playerImgVar == 1)
+            {
+                homePage.InvButton2.Enabled = true;
+            }
         }
 
 

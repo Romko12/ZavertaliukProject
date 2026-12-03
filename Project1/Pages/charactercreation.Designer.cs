@@ -149,9 +149,9 @@
         private System.Windows.Forms.PictureBox MagePictureBox;
         private System.Windows.Forms.PictureBox TankPictureBox;
         private System.Windows.Forms.Label PlayerNamingLabel;
-        private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.RadioButton PlayerImgVarRadioButton1;
         private System.Windows.Forms.RadioButton PlayerImgVarRadioButton2;
         private System.Windows.Forms.Button button1;
+        public System.Windows.Forms.TextBox textBox1;
     }
 }
