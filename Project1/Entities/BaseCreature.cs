@@ -27,7 +27,7 @@ namespace Project1.Entities.enemies
         public void increaseHp(int hp)
         {
             Hp += hp;
-            if (Hp > MaxHp)
+            if (Hp >= MaxHp)
             {
                 Hp = MaxHp;
             }
@@ -35,13 +35,17 @@ namespace Project1.Entities.enemies
         public void decreaseHp(int hp)
         {
             Hp -= hp;
-            if (Hp < 0)
+            if (Hp <= 0)
             {
                 Hp = 0;
             }
         }
         public int getHp() => Hp;
-
+        public int getMaxHp() => MaxHp;
+        public void setHp(int HpValue)
+        {
+            Hp = HpValue;
+        }
 
         public void setDefense(int DefenseValue)
         {

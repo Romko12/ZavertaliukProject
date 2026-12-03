@@ -23,7 +23,14 @@ namespace Project1.Services
                 int randomNumber = random.Next(1, 101);
                 if (randomNumber <= 50 && enemy.getHp() < 30)
                 {
-                    enemy.increaseHp(20);
+                    if (enemy.getHp() + 20 > enemy.getMaxHp())
+                    {
+                        enemy.setHp(enemy.getMaxHp());
+                    }
+                    else
+                    {
+                        enemy.increaseHp(20);
+                    }
                     mainForm.console.writeNewLine(richTextBox, enemy.GetName() + " used a healing potion for 20 HP!", 3);
                 }
                 else if (randomNumber < 20)
