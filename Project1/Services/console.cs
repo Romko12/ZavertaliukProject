@@ -16,30 +16,30 @@ namespace Project1.Services
         {
             if (TextColorIndex == 1)
             {
-                richTextBox.SelectionColor = System.Drawing.Color.Gray;
+                richTextBox.ForeColor = System.Drawing.Color.Gray;
                 richTextBox.Text += DateTime.Now.ToShortTimeString() + ": " ;
-                richTextBox.SelectionColor = System.Drawing.Color.Red;
+                richTextBox.ForeColor = System.Drawing.Color.Red;
                 richTextBox.Text += message + "\n";
             }
             else if (TextColorIndex == 2)
             {
-                richTextBox.SelectionColor = System.Drawing.Color.Gray;
+                richTextBox.ForeColor = System.Drawing.Color.Gray;
                 richTextBox.Text += DateTime.Now.ToShortTimeString() + " ";
-                richTextBox.SelectionColor = System.Drawing.Color.Green;
+                richTextBox.ForeColor = System.Drawing.Color.Green;
                 richTextBox.Text += message + "\n";
             }
             else if (TextColorIndex == 3)
             {
-                richTextBox.SelectionColor = System.Drawing.Color.Gray;
+                richTextBox.ForeColor = System.Drawing.Color.Gray;
                 richTextBox.Text += DateTime.Now.ToShortTimeString() + " ";
-                richTextBox.SelectionColor = System.Drawing.Color.Blue;
+                richTextBox.ForeColor = System.Drawing.Color.Blue;
                 richTextBox.Text += message + "\n";
             }
             else
             {
-                richTextBox.SelectionColor = System.Drawing.Color.Gray;
+                richTextBox.ForeColor = System.Drawing.Color.Gray;
                 richTextBox.Text += DateTime.Now.ToShortTimeString() + " ";
-                richTextBox.SelectionColor = System.Drawing.Color.Black;
+                richTextBox.ForeColor = System.Drawing.Color.Black;
                 richTextBox.Text += message + "\n";
             }
 

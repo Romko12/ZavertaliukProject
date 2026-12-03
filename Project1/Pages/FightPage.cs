@@ -27,6 +27,7 @@ namespace Project1.Pages
             this.player = player;
             InitializeComponent();
             richTextBox.Text = "\n\n\n";
+            richTextBox.ForeColor = System.Drawing.Color.Aqua;
 
 
 
@@ -72,7 +73,10 @@ namespace Project1.Pages
                 enemies[mainForm.mapPage.GetMapEnemyVal()].CheckCritical(this.mainForm, this.mainForm.fightPage.richTextBox);
                 enemies[mainForm.mapPage.GetMapEnemyVal()].checkEnemyRandomMove(this.mainForm.fightPage.richTextBox, enemies[mainForm.mapPage.GetMapEnemyVal()], player, mainForm);
                 int enemyDamage = enemies[mainForm.mapPage.GetMapEnemyVal()].getAttack();
-                player.decreaseHp(enemyDamage - player.getDefense());
+
+                if(enemyDamage > player.getDefense())
+                    player.decreaseHp(enemyDamage - player.getDefense());
+
                 this.mainForm.console.writeDamage(richTextBox, 2, enemyDamage);
                 if (player.getHp() <= 0)
                 {
@@ -131,6 +135,7 @@ namespace Project1.Pages
             progressBar2.Value = enemies[mainForm.mapPage.GetMapEnemyVal()].getHp();
             player.setDefense(items[player.armorEquippedIndex].GetDefense());
             player.setAttack(items[player.swordEquippedIndex].GetDamage());
+
             if (mainForm.mapPage.GetMapEnemyVal() == 0)
             {
                 enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(10);
