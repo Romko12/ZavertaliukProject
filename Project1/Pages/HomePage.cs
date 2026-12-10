@@ -16,13 +16,12 @@ namespace Project1.Pages
             this.player = player;
 
         }
-        private int varplay = 0;
+        public int varplay = 0;
         private void playButton_Click(object sender, EventArgs e)
         {
 
             if (this.varplay == 0)
             {
-                this.varplay = 1;
                 this.mainForm.panelContent.Controls.Clear();
                 this.mainForm.panelContent.Controls.Add(new charactercreation(this.mainForm, this.player));
             }
@@ -38,6 +37,21 @@ namespace Project1.Pages
         {
             this.mainForm.panelContent.Controls.Clear();
             this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+        }
+
+        private void SavesButton_Click(object sender, EventArgs e)
+        {
+            Pages.PlayerSaves savesPage = new Pages.PlayerSaves(this.mainForm);
+            this.mainForm.panelContent.Controls.Clear();
+            this.mainForm.panelContent.Controls.Add(savesPage);
+        }
+
+        private void QuitButton_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to quit?", "Quit", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
         }
     }
 }

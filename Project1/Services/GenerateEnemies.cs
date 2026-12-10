@@ -14,14 +14,17 @@ namespace Project1.Services
     {
         public class Enemy : BaseCreature
         {
-            public Enemy(string name, int attack) : base(name, attack)
+            int moneyReward;
+            public Enemy(string name, int attack, int moneyReward) : base(name, attack)
             {
+                this.moneyReward = moneyReward;
             }
-            public void checkEnemyRandomMove(RichTextBox richTextBox, Enemy enemy, Player player, Form1 mainForm)
+            public int getReward() => moneyReward;
+            public void checkEnemyRandomMove(RichTextBox richTextBox, Enemy enemy, Player player, Form1 mainForm, bool LowRoundEnabled)
             {
                 Random random = new Random();
                 int randomNumber = random.Next(1, 101);
-                if (randomNumber <= 50 && enemy.getHp() < 30)
+                if (randomNumber <= 50 && enemy.getHp() < 30 && LowRoundEnabled == false)
                 {
                     if (enemy.getHp() + 20 > enemy.getMaxHp())
                     {
@@ -33,12 +36,12 @@ namespace Project1.Services
                     }
                     mainForm.console.writeNewLine(richTextBox, enemy.GetName() + " used a healing potion for 20 HP!", 3);
                 }
-                else if (randomNumber < 20)
+                else if (randomNumber < 15 )
                 {
-                    enemy.setDefense(player.getAttack());
+                    enemy.increaseHp(player.getAttack());
                     mainForm.console.writeNewLine(richTextBox, enemy.GetName() +" blocked the attack!", 3);
                 }
-                else if (randomNumber <= 40)
+                else if (randomNumber < 30 && LowRoundEnabled == false)
                 {
 
                     enemy.setAttack(enemy.getAttack() + 5);
@@ -46,9 +49,9 @@ namespace Project1.Services
                 }
             }
         }
-        public static Enemy GenerateEnemy(string name, int attack)
+        public static Enemy GenerateEnemy(string name, int attack, int moneyReward)
         {
-            return new Enemy(name, attack);
+            return new Enemy(name, attack, moneyReward);
         }
     }
 }

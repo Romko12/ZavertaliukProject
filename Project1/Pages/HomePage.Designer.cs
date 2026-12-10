@@ -33,6 +33,8 @@
             this.InvButton2 = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.GameNamePictureBox = new System.Windows.Forms.PictureBox();
+            this.SavesButton = new System.Windows.Forms.Button();
+            this.QuitButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.GameNamePictureBox)).BeginInit();
             this.SuspendLayout();
@@ -78,11 +80,33 @@
             this.GameNamePictureBox.TabIndex = 3;
             this.GameNamePictureBox.TabStop = false;
             // 
+            // SavesButton
+            // 
+            this.SavesButton.Location = new System.Drawing.Point(382, 340);
+            this.SavesButton.Name = "SavesButton";
+            this.SavesButton.Size = new System.Drawing.Size(220, 49);
+            this.SavesButton.TabIndex = 5;
+            this.SavesButton.Text = "Saves";
+            this.SavesButton.UseVisualStyleBackColor = true;
+            this.SavesButton.Click += new System.EventHandler(this.SavesButton_Click);
+            // 
+            // QuitButton
+            // 
+            this.QuitButton.Location = new System.Drawing.Point(382, 395);
+            this.QuitButton.Name = "QuitButton";
+            this.QuitButton.Size = new System.Drawing.Size(220, 49);
+            this.QuitButton.TabIndex = 6;
+            this.QuitButton.Text = "Quit";
+            this.QuitButton.UseVisualStyleBackColor = true;
+            this.QuitButton.Click += new System.EventHandler(this.QuitButton_Click);
+            // 
             // HomePage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Silver;
+            this.Controls.Add(this.QuitButton);
+            this.Controls.Add(this.SavesButton);
             this.Controls.Add(this.InvButton2);
             this.Controls.Add(this.GameNamePictureBox);
             this.Controls.Add(this.playButton);
@@ -102,5 +126,7 @@
         private System.Windows.Forms.PictureBox GameNamePictureBox;
         public System.Windows.Forms.Button playButton;
         public System.Windows.Forms.Button InvButton2;
+        public System.Windows.Forms.Button SavesButton;
+        public System.Windows.Forms.Button QuitButton;
     }
 }

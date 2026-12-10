@@ -29,7 +29,6 @@ namespace Project1.Pages
             slots[4].Visible = false;
             slots[5].Visible = false;
             slots[6].Visible = false;
-
             items.Add(GenerateItems.GenerateItem("IronArmor", 0, 15));
             items.Add(GenerateItems.GenerateItem("GoldArmor", 50, 25));
             items.Add(GenerateItems.GenerateItem("DiamondArmor", 100, 35));
@@ -45,7 +44,7 @@ namespace Project1.Pages
 
         private void loadTexturesAndInfo()
         {
-            for (int i = 0; i < 7; i++ )
+            for (int i = 0; i < 6; i++ )
             {
                 slots[i].lblName.Text = items[i].GetName();
 
@@ -113,18 +112,15 @@ namespace Project1.Pages
         {
             slots[slot.Index].SetActive(true);
             slot.btnEquip.Enabled = true;
-            if (slot.Index <= 3)
+            if (slot.Index <= 2)
             {
                 player.setDefense(0);
             }
-            else if (slot.Index <= 6)
+            else if (slot.Index <= 5)
             {
                 player.setAttack(0);
             }
-            else
-            {
 
-            }   
         }
 
         private void ShopButton_Click(object sender, EventArgs e)

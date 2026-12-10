@@ -33,6 +33,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System">
       <HintPath>..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.dll</HintPath>
     </Reference>
@@ -69,10 +72,10 @@
     <Compile Include="Pages\FightPage.Designer.cs">
       <DependentUpon>FightPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Inventory user controls\ItemSlot.cs">
+    <Compile Include="Pages\otherUserControls\ItemSlot.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Pages\Inventory user controls\ItemSlot.Designer.cs">
+    <Compile Include="Pages\otherUserControls\ItemSlot.Designer.cs">
       <DependentUpon>ItemSlot.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\InventoryPage.cs">
@@ -92,6 +95,18 @@
     </Compile>
     <Compile Include="Pages\MapPage.Designer.cs">
       <DependentUpon>MapPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\otherUserControls\SaveSlot.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\otherUserControls\SaveSlot.Designer.cs">
+      <DependentUpon>SaveSlot.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PlayerSaves.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\PlayerSaves.Designer.cs">
+      <DependentUpon>PlayerSaves.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\ShopPage.cs">
       <SubType>UserControl</SubType>
@@ -120,7 +135,7 @@
     <EmbeddedResource Include="Pages\FightPage.resx">
       <DependentUpon>FightPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pages\Inventory user controls\ItemSlot.resx">
+    <EmbeddedResource Include="Pages\otherUserControls\ItemSlot.resx">
       <DependentUpon>ItemSlot.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\InventoryPage.resx">
@@ -132,6 +147,12 @@
     <EmbeddedResource Include="Pages\MapPage.resx">
       <DependentUpon>MapPage.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Pages\otherUserControls\SaveSlot.resx">
+      <DependentUpon>SaveSlot.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\PlayerSaves.resx">
+      <DependentUpon>PlayerSaves.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Pages\ShopPage.resx">
       <DependentUpon>ShopPage.cs</DependentUpon>
     </EmbeddedResource>
@@ -140,6 +161,7 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

@@ -48,8 +48,17 @@ namespace Project1.Pages
         {
             LoadVisual();
             player.decreaseMoney(item.GetPrice());
+            if (ItemPlace == 6)
+            {
+                this.mainForm.player.increaseHPotionCount(1);
+            }
+            else if (ItemPlace == 7)
+            {
+                this.mainForm.player.increaseDPotionCount(1);
+            }
             player.itemInv[ItemPlace] = 1;
             LoadVisual();
+            this.mainForm.UpdateCountersUI();
         }
 
 
@@ -67,7 +76,7 @@ namespace Project1.Pages
         }
         private void shopVisualsLoader(ShopItem item, Button button, int ItemPlace /*1 - 6*/ )
         {
-            if (ItemPlace == 7)
+            if (ItemPlace == 6 || ItemPlace == 7)
             {
                 button.Text = ("Buy" + items[ItemPlace].GetPrice() + "$");
             }

@@ -12,15 +12,13 @@ namespace Project1.Entities.enemies
         public Random random = new Random();
         private protected int Hp = 100;
         private protected int MaxHp = 100;
-        private protected int Attack = 5;
-        private protected int criticalChance = 5;
+        private protected int Attack = 0;
         private protected int Defense = 0;
 
         public BaseCreature(string name, int attack) : base(name)
         {
             Hp = MaxHp = 100;
             Attack = attack;
-            criticalChance = 10;
             Defense = 0;
         }
 
@@ -62,11 +60,12 @@ namespace Project1.Entities.enemies
 
         public void CheckCritical(Form1 mainForm, RichTextBox richTextBox)
         {
-            mainForm.console.writeNewLine(richTextBox, this.GetName() + " performed a critical hit!", 3);
             int chance = random.Next(0, 100);
-            if (chance < criticalChance)
+            if (chance < 10)
             {
-                Attack *= 2;
+                double originalAttack = Attack;
+                mainForm.console.writeNewLine(richTextBox, this.GetName() + " performed a critical hit!", 3);
+                Attack = (int)Math.Round(originalAttack * 1.5);
             }
         }
     }

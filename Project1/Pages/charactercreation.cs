@@ -35,17 +35,18 @@ namespace Project1.Pages
 
             if (PlayerImgVarRadioButton1.Checked)
             {
-                this.mainForm.playerImgVar = 1;
+                this.mainForm.player.skinIndex = 1;
             }
             else if (PlayerImgVarRadioButton2.Checked)
             {
-                this.mainForm.playerImgVar = 2;
+                this.mainForm.player.skinIndex = 2;
             }
             else
             {
                 MessageBox.Show("Please select a skin");
                 return;
             }
+            this.mainForm.homePage.varplay = 1;
             this.mainForm.player.SetName(textBox1.Text);
             this.mainForm.MoneyCounterLabel.Text = this.mainForm.player.getMoney().ToString();
             this.mainForm.Item1CounterLabel.Text = this.mainForm.player.getHPotionCount().ToString();

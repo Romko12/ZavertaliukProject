@@ -31,11 +31,11 @@ namespace Project1.Pages
 
 
 
-            enemies.Add(GenerateEnemy("Enemy1test", 10));
-            enemies.Add(GenerateEnemy("Tank", 20));
-            enemies.Add(GenerateEnemy("Mage", 25));
-            enemies.Add(GenerateEnemy("Tank", 30));
-            enemies.Add(GenerateEnemy("Boss", 50));
+            enemies.Add(GenerateEnemy("Enemy1test", 30, 45));
+            enemies.Add(GenerateEnemy("Tank", 40, 130));
+            enemies.Add(GenerateEnemy("Mage", 55, 145));
+            enemies.Add(GenerateEnemy("Tank", 65, 300));
+            enemies.Add(GenerateEnemy("Boss", 80, 500));
 
 
             items.Add(GenerateItems.GenerateItem("IronArmor", 0, 15));
@@ -60,42 +60,54 @@ namespace Project1.Pages
             this.mainForm.console.writeDamage(richTextBox, 1, damage);
             if (enemies[mainForm.mapPage.GetMapEnemyVal()].getHp() <= 0)
             {
-                // player.increaseMoney(enemies[0].getReward());
+                player.increaseMoney(enemies[mainForm.mapPage.GetMapEnemyVal()].getReward());
                 player.enemiesDeferated[mainForm.mapPage.GetMapEnemyVal()] = 1;
-                if (enemies.Count == 0)
-                {
-                    MessageBox.Show("You have defeated all enemies!");
-                    this.mainForm.panelContent.Controls.Add(this.mainForm.homePage);
-                }
+                this.mainForm.UpdateCountersUI();
+                MessageBox.Show("You have defeated the enemy!");
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.panelContent.Controls.Add(this.mainForm.homePage);
+            }
+        }
+
+        private void EnemyAttack()
+        {
+            bool LowRoundEnabled;
+            if (mainForm.mapPage.GetMapEnemyVal() == 0)
+            {
+                LowRoundEnabled = true;
             }
             else
             {
-                enemies[mainForm.mapPage.GetMapEnemyVal()].CheckCritical(this.mainForm, this.mainForm.fightPage.richTextBox);
-                enemies[mainForm.mapPage.GetMapEnemyVal()].checkEnemyRandomMove(this.mainForm.fightPage.richTextBox, enemies[mainForm.mapPage.GetMapEnemyVal()], player, mainForm);
-                int enemyDamage = enemies[mainForm.mapPage.GetMapEnemyVal()].getAttack();
-
-                if(enemyDamage > player.getDefense())
-                    player.decreaseHp(enemyDamage - player.getDefense());
-
-                this.mainForm.console.writeDamage(richTextBox, 2, enemyDamage);
-                if (player.getHp() <= 0)
-                {
-                    MessageBox.Show("You have been defeated!");
-                    this.mainForm.panelContent.Controls.Add(this.mainForm.homePage);
-                }
+                LowRoundEnabled = false;
             }
-            UpdateUI();
-        }
+            enemies[mainForm.mapPage.GetMapEnemyVal()].CheckCritical(this.mainForm, this.mainForm.fightPage.richTextBox);
+            enemies[mainForm.mapPage.GetMapEnemyVal()].checkEnemyRandomMove(this.mainForm.fightPage.richTextBox, enemies[mainForm.mapPage.GetMapEnemyVal()], player, mainForm, LowRoundEnabled);
+            int damage = enemies[mainForm.mapPage.GetMapEnemyVal()].getAttack() - player.getDefense();
+            if (damage < 0)
+            {
+                damage = 0;
+            }
+            player.decreaseHp(damage);
+            this.mainForm.console.writeDamage(richTextBox, 2, damage);
+            if (player.getHp() <= 0)
+            {
+                MessageBox.Show("You have been defeated!");
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.panelContent.Controls.Add(this.mainForm.homePage);
+            }
+        }  
 
         private void LowDamageButton_Click(object sender, EventArgs e)
         {
             PlayerAttack(1);
+            EnemyAttack();
             UpdateUI();
         }
 
         private void HightDamageButton_Click(object sender, EventArgs e)
         {
             PlayerAttack(1.5);
+            EnemyAttack();
             UpdateUI();
         }
 
@@ -107,54 +119,62 @@ namespace Project1.Pages
             {
                 player.increaseHp(20);
                 player.decreaseHPotionCount(1);
+                mainForm.console.writeNewLine(richTextBox, "You used a healing potion for 20 HP!", 0);
             }
             else if (potionType == 2 && player.getDPotionCount() > 0)
             {
                 player.setAttack(player.getAttack() + 5);
                 player.decreaseDPotionCount(1);
+                mainForm.console.writeNewLine(richTextBox, "You used a damage potion for 5 extra damage!", 0);
+            }
+            else
+            {
+                MessageBox.Show("You don't have any potions of this type!", "No Potions Available", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             UpdateUI();
         }
         private void Potion1Button_Click(object sender, EventArgs e)
         {
             usePotion(1);
-            mainForm.console.writeNewLine(richTextBox, "You used a healing potion for 20 HP!", 0);
-            UpdateUI();
         }
 
         private void Potion2Button_Click(object sender, EventArgs e)
         {
             usePotion(2);
-            mainForm.console.writeNewLine(richTextBox, "You used a damage potion for 5 extra damage!", 0);
-            UpdateUI();
         }    
 
         public void UpdateUI()
         {
             progressBar1.Value = this.mainForm.player.getHp();
             progressBar2.Value = enemies[mainForm.mapPage.GetMapEnemyVal()].getHp();
-            player.setDefense(items[player.armorEquippedIndex].GetDefense());
-            player.setAttack(items[player.swordEquippedIndex].GetDamage());
+            if (player.armorEquippedIndex >= 0)
+            {
+                player.setDefense(items[player.armorEquippedIndex].GetDefense());
+            }
+            if (player.swordEquippedIndex >= 0)
+            {
+                player.setAttack(items[player.swordEquippedIndex].GetDamage());
+            }
 
             if (mainForm.mapPage.GetMapEnemyVal() == 0)
             {
-                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(10);
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(30);
             }
             else if (mainForm.mapPage.GetMapEnemyVal() == 1)
             {
-                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(20);
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(40);
             }
             else if (mainForm.mapPage.GetMapEnemyVal() == 2)
             {
-                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(25);
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(55);
             }
             else if (mainForm.mapPage.GetMapEnemyVal() == 3)
             {
-                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(30);
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(65);
             }
             else if (mainForm.mapPage.GetMapEnemyVal() == 4)
             {
-                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(50);
+                enemies[mainForm.mapPage.GetMapEnemyVal()].setAttack(80);
             }
 
         }

@@ -30,42 +30,86 @@ namespace Project1.Pages
 
         private void Enemy1Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 0;
-            this.mainForm.panelContent.Controls.Clear();
-            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            {
+                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+            }
+            else
+            {
+                MapEnemyVal = 0;
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            }
         }
 
         private void Enemy2Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 1;
-            this.mainForm.panelContent.Controls.Clear();
-            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            {
+                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+            }
+            else
+            {
+                MapEnemyVal = 1;
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            }
         }
 
         private void Enemy3Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 2;
-            this.mainForm.panelContent.Controls.Clear();
-            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            {
+                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+            }
+            else
+            {
+                MapEnemyVal = 2;
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            }
         }
 
         private void Enemy4Button_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 3;
-            this.mainForm.panelContent.Controls.Clear();
-            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            {
+                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+            }
+            else
+            {
+                MapEnemyVal = 3;
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            }
         }
 
         private void BossButton_Click(object sender, EventArgs e)
         {
-            MapEnemyVal = 4;
-            this.mainForm.panelContent.Controls.Clear();
-            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            {
+                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+            }
+            else
+            {
+                MapEnemyVal = 4;
+                this.mainForm.panelContent.Controls.Clear();
+                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+            }
         }
 
         public int GetMapEnemyVal() => MapEnemyVal;
@@ -88,7 +132,7 @@ namespace Project1.Pages
             {
                 BossButton.Enabled = true;
             }
-
+            player.setHp(player.getMaxHp());
         }
     }
 }

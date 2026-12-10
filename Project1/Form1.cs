@@ -26,8 +26,6 @@ namespace Project1
         public ShopPage shoppage;
         public List<Image> images = new List<Image>();
         Form1 mainForm;
-
-        public int playerImgVar = 0;
         public Form1()
         {
             InitializeComponent();
@@ -46,11 +44,17 @@ namespace Project1
             Item2CounterLabel.Text = 0.ToString();
         }
 
+        public void UpdateCountersUI()
+        {
+            MoneyCounterLabel.Text = player.getMoney().ToString();
+            Item1CounterLabel.Text = player.getHPotionCount().ToString();
+            Item2CounterLabel.Text = player.getDPotionCount().ToString();
+        }
         private void HomeButton_Click(object sender, EventArgs e)
         {
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(homePage);
-            if (this.playerImgVar == 1)
+            if (this.player.skinIndex > 0)
             {
                 homePage.InvButton2.Enabled = true;
             }

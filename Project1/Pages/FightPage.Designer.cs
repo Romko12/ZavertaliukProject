@@ -64,7 +64,7 @@
             this.LowDamageButton.Name = "LowDamageButton";
             this.LowDamageButton.Size = new System.Drawing.Size(43, 40);
             this.LowDamageButton.TabIndex = 10;
-            this.LowDamageButton.Text = "button1";
+            this.LowDamageButton.Text = "low";
             this.LowDamageButton.UseVisualStyleBackColor = true;
             this.LowDamageButton.Click += new System.EventHandler(this.LowDamageButton_Click);
             // 
@@ -74,7 +74,7 @@
             this.HightDamageButton.Name = "HightDamageButton";
             this.HightDamageButton.Size = new System.Drawing.Size(43, 40);
             this.HightDamageButton.TabIndex = 11;
-            this.HightDamageButton.Text = "button2";
+            this.HightDamageButton.Text = "High";
             this.HightDamageButton.UseVisualStyleBackColor = true;
             this.HightDamageButton.Click += new System.EventHandler(this.HightDamageButton_Click);
             // 
@@ -84,7 +84,7 @@
             this.Potion1Button.Name = "Potion1Button";
             this.Potion1Button.Size = new System.Drawing.Size(43, 40);
             this.Potion1Button.TabIndex = 12;
-            this.Potion1Button.Text = "button3";
+            this.Potion1Button.Text = "Heal";
             this.Potion1Button.UseVisualStyleBackColor = true;
             this.Potion1Button.Click += new System.EventHandler(this.Potion1Button_Click);
             // 
@@ -94,7 +94,7 @@
             this.Potion2Button.Name = "Potion2Button";
             this.Potion2Button.Size = new System.Drawing.Size(43, 40);
             this.Potion2Button.TabIndex = 13;
-            this.Potion2Button.Text = "button4";
+            this.Potion2Button.Text = "Damage";
             this.Potion2Button.UseVisualStyleBackColor = true;
             this.Potion2Button.Click += new System.EventHandler(this.Potion2Button_Click);
             // 
