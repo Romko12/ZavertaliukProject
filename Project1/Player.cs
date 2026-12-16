@@ -48,7 +48,7 @@ namespace Project1
 
         public void increaseHPotionCount(int potion1CountValue)
         {
-            HpotionCount = potion1CountValue;
+            HpotionCount += potion1CountValue;
         }
         public void decreaseHPotionCount(int potion1CountValue)
         {
@@ -62,7 +62,7 @@ namespace Project1
 
         public void increaseDPotionCount(int potion2CountValue)
         {
-            DpotionCount = potion2CountValue;
+            DpotionCount += potion2CountValue;
         }
         public void decreaseDPotionCount(int potion2CountValue)
         {

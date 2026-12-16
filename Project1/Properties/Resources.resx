@@ -151,4 +151,55 @@
   <data name="characterCreation" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\characterCreation.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="GoldArmor" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\GoldArmor.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IronArmor" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\IronArmor.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DiamondArmor" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DiamondArmor.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DiamondSword" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DiamondSword.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DiamondWand" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DiamondWand.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="GoldSword" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\GoldSword.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="GoldWand" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\GoldWand.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IronSword" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\IronSword.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IronWand" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\IronWand.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DamagePotion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DamagePotion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="HealPotion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HealPotion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Money" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Money.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Home" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Home.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LittleDamagePotion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LittleDamagePotion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LittleHealPotion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LittleHealPotion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="HighDamage" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HighDamage.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="LowDamage" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LowDamage.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

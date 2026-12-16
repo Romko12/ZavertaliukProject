@@ -14,7 +14,6 @@ namespace Project1.Pages
             InitializeComponent();
             this.mainForm = mainForm;
             this.player = player;
-
         }
         public int varplay = 0;
         private void playButton_Click(object sender, EventArgs e)

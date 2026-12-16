@@ -46,6 +46,8 @@
             this.Armor1PictureBox = new System.Windows.Forms.PictureBox();
             this.Armor1Button = new System.Windows.Forms.Button();
             this.button9 = new System.Windows.Forms.Button();
+            this.ShieldpictureBox = new System.Windows.Forms.PictureBox();
+            this.ShieldButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.Weapon1PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Weapon2PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Weapon3PictureBox)).BeginInit();
@@ -54,6 +56,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.Armor3PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Armor2PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Armor1PictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ShieldpictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -222,12 +225,31 @@
             this.button9.UseVisualStyleBackColor = true;
             this.button9.Click += new System.EventHandler(this.button9_Click);
             // 
+            // ShieldpictureBox
+            // 
+            this.ShieldpictureBox.Location = new System.Drawing.Point(823, 217);
+            this.ShieldpictureBox.Name = "ShieldpictureBox";
+            this.ShieldpictureBox.Size = new System.Drawing.Size(137, 97);
+            this.ShieldpictureBox.TabIndex = 19;
+            this.ShieldpictureBox.TabStop = false;
+            // 
+            // ShieldButton
+            // 
+            this.ShieldButton.Location = new System.Drawing.Point(823, 310);
+            this.ShieldButton.Name = "ShieldButton";
+            this.ShieldButton.Size = new System.Drawing.Size(137, 35);
+            this.ShieldButton.TabIndex = 18;
+            this.ShieldButton.Text = "button4";
+            this.ShieldButton.UseVisualStyleBackColor = true;
+            // 
             // ShopPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Project1.Properties.Resources.Gemini_Generated_Image_lnjuwilnjuwilnju;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Controls.Add(this.ShieldpictureBox);
+            this.Controls.Add(this.ShieldButton);
             this.Controls.Add(this.button9);
             this.Controls.Add(this.Armor1PictureBox);
             this.Controls.Add(this.Armor1Button);
@@ -258,6 +280,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.Armor3PictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Armor2PictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Armor1PictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ShieldpictureBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -283,5 +306,7 @@
         private System.Windows.Forms.PictureBox Armor1PictureBox;
         private System.Windows.Forms.Button Armor1Button;
         private System.Windows.Forms.Button button9;
+        private System.Windows.Forms.PictureBox ShieldpictureBox;
+        private System.Windows.Forms.Button ShieldButton;
     }
 }

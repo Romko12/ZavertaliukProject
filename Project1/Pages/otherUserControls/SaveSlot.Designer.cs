@@ -98,11 +98,10 @@
             this.PerformLayout();
 
         }
-
-        private System.Windows.Forms.PictureBox pbPreview;
         private System.Windows.Forms.Label lblSaveName;
         private System.Windows.Forms.Label lblSaveInfo;
         public System.Windows.Forms.Button btnLoad;
         public System.Windows.Forms.Button btnDelete;
+        public System.Windows.Forms.PictureBox pbPreview;
     }
 }

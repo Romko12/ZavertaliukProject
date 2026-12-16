@@ -25,7 +25,6 @@ namespace Project1.Pages.otherUserControls
             lblSaveName.Text = name;
             lblSaveInfo.Text = info;
             pbPreview.Image = preview;
-            this.mainForm.homePage.varplay = 1;
         }
 
         public void SetActive(bool active)

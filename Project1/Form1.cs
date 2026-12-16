@@ -39,9 +39,14 @@ namespace Project1
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(homePage);
             homePage.InvButton2.Enabled = false;
-            MoneyCounterLabel.Text =0.ToString();
+            MoneyCounterLabel.Text = 0.ToString();
             Item1CounterLabel.Text = 0.ToString();
             Item2CounterLabel.Text = 0.ToString();
+            Item1PictureBox.Image = ItemsImages.PotionImages[0];
+            Item2PictureBox.Image = ItemsImages.PotionImages[1];
+            MoneyPictureBox.Image = Properties.Resources.Money;
+            HomeButton.Text = "";
+            HomeButton.Image = Properties.Resources.Home;
         }
 
         public void UpdateCountersUI()

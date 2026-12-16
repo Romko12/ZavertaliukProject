@@ -50,6 +50,7 @@
             // 
             // PlayerPictureBox
             // 
+            this.PlayerPictureBox.BackColor = System.Drawing.Color.Transparent;
             this.PlayerPictureBox.Location = new System.Drawing.Point(17, 13);
             this.PlayerPictureBox.Name = "PlayerPictureBox";
             this.PlayerPictureBox.Size = new System.Drawing.Size(236, 465);

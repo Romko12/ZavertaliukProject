@@ -111,6 +111,7 @@
             this.PlayerPictureBox.Location = new System.Drawing.Point(25, 50);
             this.PlayerPictureBox.Name = "PlayerPictureBox";
             this.PlayerPictureBox.Size = new System.Drawing.Size(199, 367);
+            this.PlayerPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.PlayerPictureBox.TabIndex = 1;
             this.PlayerPictureBox.TabStop = false;
             // 

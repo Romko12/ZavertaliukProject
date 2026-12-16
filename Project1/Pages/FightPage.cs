@@ -1,24 +1,26 @@
 ﻿using Project1.Entities.enemies;
 using Project1.Entities.shopItems;
-using Project1.Services;
 using Project1.Pages;
+using Project1.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static Project1.Services.GenerateEnemies;
 using static Project1.Services.console;
+using static Project1.Services.GenerateEnemies;
 namespace Project1.Pages
 {
     public partial class FightPage : UserControl
     {
         private Player player;
         private Form1 mainForm;
+        private HeroAnimator _animator;
         private List<Enemy> enemies = new List<Enemy>();
         private List<ShopItem> items = new List<ShopItem>();
 
@@ -29,7 +31,8 @@ namespace Project1.Pages
             richTextBox.Text = "\n\n\n";
             richTextBox.ForeColor = System.Drawing.Color.Aqua;
 
-
+            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "animations");
+            _animator = new HeroAnimator(PlayerPictureBox, folder, mainForm);
 
             enemies.Add(GenerateEnemy("Enemy1test", 30, 45));
             enemies.Add(GenerateEnemy("Tank", 40, 130));
@@ -46,6 +49,15 @@ namespace Project1.Pages
             items.Add(GenerateItems.GenerateItem("DiamondSword", 100, 35));
             items.Add(GenerateItems.GenerateItem("HealingPotion", 15, 20));
             items.Add(GenerateItems.GenerateItem("DamagePotion", 15, 10));
+
+            Potion1Button.Image = Properties.Resources.LittleHealPotion;
+            Potion1Button.Text = "";
+            Potion2Button.Image = Properties.Resources.LittleDamagePotion;
+            Potion2Button.Text = "";
+            LowDamageButton.Image = Properties.Resources.LowDamage;
+            LowDamageButton.Text = "";
+            HightDamageButton.Image = Properties.Resources.HighDamage;
+            HightDamageButton.Text = "";
 
             this.mainForm = mainForm;
             
@@ -101,6 +113,7 @@ namespace Project1.Pages
         {
             PlayerAttack(1);
             EnemyAttack();
+            _animator.PlayOnce(1, 700);
             UpdateUI();
         }
 
@@ -108,6 +121,7 @@ namespace Project1.Pages
         {
             PlayerAttack(1.5);
             EnemyAttack();
+            _animator.PlayOnce(2, 1000);
             UpdateUI();
         }
 
@@ -132,16 +146,20 @@ namespace Project1.Pages
                 MessageBox.Show("You don't have any potions of this type!", "No Potions Available", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             UpdateUI();
+            this.mainForm.UpdateCountersUI();
         }
         private void Potion1Button_Click(object sender, EventArgs e)
         {
             usePotion(1);
+            _animator.PlayOnce(3, 800);
         }
 
         private void Potion2Button_Click(object sender, EventArgs e)
         {
             usePotion(2);
-        }    
+            _animator.PlayOnce(3, 800);
+        }
+
 
         public void UpdateUI()
         {

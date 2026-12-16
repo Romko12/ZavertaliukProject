@@ -27,11 +27,31 @@ namespace Project1.Pages
             items.Add(GenerateItems.GenerateItem("IronArmor", 0, 15));
             items.Add(GenerateItems.GenerateItem("GoldArmor", 50, 25));
             items.Add(GenerateItems.GenerateItem("DiamondArmor", 100, 35));
-            items.Add(GenerateItems.GenerateItem("IronSword", 0, 15));
-            items.Add(GenerateItems.GenerateItem("GoldSword", 50, 25));
-            items.Add(GenerateItems.GenerateItem("DiamondSword", 100, 35));
+            items.Add(GenerateItems.GenerateItem("IronWeapon", 0, 15));
+            items.Add(GenerateItems.GenerateItem("GoldWeapon", 50, 25));
+            items.Add(GenerateItems.GenerateItem("DiamondWeapon", 100, 35));
             items.Add(GenerateItems.GenerateItem("HealingPotion", 15, 20));
             items.Add(GenerateItems.GenerateItem("DamagePotion", 15, 10));
+
+            Armor1PictureBox.Image = ItemsImages.ArmorImages[0];
+            Armor2PictureBox.Image = ItemsImages.ArmorImages[1];
+            Armor3PictureBox.Image = ItemsImages.ArmorImages[2];
+
+            if (player.skinIndex == 1)
+            {
+                Weapon1PictureBox.Image = ItemsImages.WeaponImages[0];
+                Weapon2PictureBox.Image = ItemsImages.WeaponImages[1];
+                Weapon3PictureBox.Image = ItemsImages.WeaponImages[2];
+            }
+            else if (player.skinIndex == 2)
+            {
+                Weapon1PictureBox.Image = ItemsImages.WeaponImages[3];
+                Weapon2PictureBox.Image = ItemsImages.WeaponImages[4];
+                Weapon3PictureBox.Image = ItemsImages.WeaponImages[5];
+            }
+            Potion1PictureBox.Image = ItemsImages.PotionImages[0];
+            Potion2PictureBox.Image = ItemsImages.PotionImages[1];
+
 
             this.player = player;
             this.mainForm = mainForm;

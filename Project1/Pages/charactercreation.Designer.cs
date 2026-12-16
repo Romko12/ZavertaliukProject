@@ -54,17 +54,22 @@
             // 
             // MagePictureBox
             // 
+            this.MagePictureBox.BackColor = System.Drawing.Color.Transparent;
             this.MagePictureBox.Location = new System.Drawing.Point(709, 71);
             this.MagePictureBox.Name = "MagePictureBox";
             this.MagePictureBox.Size = new System.Drawing.Size(199, 367);
+            this.MagePictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.MagePictureBox.TabIndex = 3;
             this.MagePictureBox.TabStop = false;
             // 
             // TankPictureBox
             // 
+            this.TankPictureBox.BackColor = System.Drawing.Color.Transparent;
+            this.TankPictureBox.InitialImage = null;
             this.TankPictureBox.Location = new System.Drawing.Point(76, 71);
             this.TankPictureBox.Name = "TankPictureBox";
             this.TankPictureBox.Size = new System.Drawing.Size(199, 367);
+            this.TankPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.TankPictureBox.TabIndex = 4;
             this.TankPictureBox.TabStop = false;
             // 

@@ -1,17 +1,18 @@
-﻿using System;
+﻿using Project1;
+using Project1.Entities.shopItems;
+using Project1.Pages;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Runtime.ExceptionServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Project1;
-using Project1.Entities.shopItems;
-using Project1.Pages;
 
 namespace Project1.Pages
 {
@@ -19,11 +20,23 @@ namespace Project1.Pages
     {
         Form1 mainForm;
         Player player;
+        private HeroAnimator _tankAnimator;
+        private HeroAnimator _mageAnimator;
         public charactercreation(Form1 mainForm, Player player)
         {
             InitializeComponent();
             this.mainForm = mainForm;
             this.player = player;
+
+
+
+
+            string animDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "animations");
+            _tankAnimator = new HeroAnimator(TankPictureBox, animDir, mainForm);
+            _mageAnimator = new HeroAnimator(MagePictureBox, animDir, mainForm);
+
+            _tankAnimator.ShowWarriorIdleOnce();
+            _mageAnimator.ShowMageIdleOnce();
         }
         private void button1_Click(object sender, EventArgs e)
         {

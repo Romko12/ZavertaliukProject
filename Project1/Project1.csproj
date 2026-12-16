@@ -126,6 +126,8 @@
     <Compile Include="Services\console.cs" />
     <Compile Include="Services\GenerateItems.cs" />
     <Compile Include="Services\GenerateEnemies.cs" />
+    <Compile Include="Services\HeroAnimator.cs" />
+    <Compile Include="Services\ItemsImages.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -200,9 +202,51 @@
     <None Include="Resources\image-Photoroom.png" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Resources\DamagePotion.png" />
+    <Content Include="Resources\DiamondArmor.png" />
+    <Content Include="Resources\DiamondSword.png" />
+    <Content Include="Resources\DiamondWand.png" />
+    <Content Include="Resources\GoldArmor.png" />
+    <Content Include="Resources\GoldSword.png" />
+    <Content Include="Resources\GoldWand.png" />
+    <Content Include="Resources\HealPotion.png" />
+    <Content Include="Resources\HighDamage.png" />
+    <Content Include="Resources\Home.png" />
+    <Content Include="Resources\IronArmor.png" />
+    <Content Include="Resources\IronSword.png" />
+    <Content Include="Resources\IronWand.png" />
+    <Content Include="Resources\LittleDamagePotion.png" />
+    <Content Include="Resources\LittleHealPotion.png" />
+    <Content Include="Resources\LowDamage.png" />
+    <Content Include="Resources\Money.png" />
     <None Include="Resources\fight map.png" />
     <None Include="Resources\characterCreation.png" />
+    <Content Include="animations\mage_attack.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="animations\mage_heavy_attack.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="animations\mage_idle.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="animations\mage_potion.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="animations\tank_attack.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="animations\tank_heavy_attack.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="animations\tank_idle.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="animations\tank_potion.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Gemini_Generated_Image_wep1pkwep1pkwep1.jfif" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -32,12 +32,12 @@
             this.MoneyCounterLabel = new System.Windows.Forms.Label();
             this.Item2CounterLabel = new System.Windows.Forms.Label();
             this.Item1CounterLabel = new System.Windows.Forms.Label();
+            this.HomeButton = new System.Windows.Forms.Button();
+            this.panelContent = new System.Windows.Forms.Panel();
             this.Item1PictureBox = new System.Windows.Forms.PictureBox();
             this.Item2PictureBox = new System.Windows.Forms.PictureBox();
             this.MoneyPictureBox = new System.Windows.Forms.PictureBox();
-            this.HomeButton = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.panelContent = new System.Windows.Forms.Panel();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Item1PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Item2PictureBox)).BeginInit();
@@ -92,31 +92,6 @@
             this.Item1CounterLabel.TabIndex = 9;
             this.Item1CounterLabel.Text = "l";
             // 
-            // Item1PictureBox
-            // 
-            this.Item1PictureBox.Location = new System.Drawing.Point(571, 1);
-            this.Item1PictureBox.Name = "Item1PictureBox";
-            this.Item1PictureBox.Size = new System.Drawing.Size(46, 38);
-            this.Item1PictureBox.TabIndex = 8;
-            this.Item1PictureBox.TabStop = false;
-            // 
-            // Item2PictureBox
-            // 
-            this.Item2PictureBox.Location = new System.Drawing.Point(754, 0);
-            this.Item2PictureBox.Name = "Item2PictureBox";
-            this.Item2PictureBox.Size = new System.Drawing.Size(46, 39);
-            this.Item2PictureBox.TabIndex = 7;
-            this.Item2PictureBox.TabStop = false;
-            // 
-            // MoneyPictureBox
-            // 
-            this.MoneyPictureBox.BackColor = System.Drawing.Color.Transparent;
-            this.MoneyPictureBox.Location = new System.Drawing.Point(935, 0);
-            this.MoneyPictureBox.Name = "MoneyPictureBox";
-            this.MoneyPictureBox.Size = new System.Drawing.Size(46, 39);
-            this.MoneyPictureBox.TabIndex = 5;
-            this.MoneyPictureBox.TabStop = false;
-            // 
             // HomeButton
             // 
             this.HomeButton.Location = new System.Drawing.Point(3, 3);
@@ -127,15 +102,6 @@
             this.HomeButton.UseVisualStyleBackColor = true;
             this.HomeButton.Click += new System.EventHandler(this.HomeButton_Click);
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::Project1.Properties.Resources.Gemini_Generated_Image_wep1pkwep1pkwep1;
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(984, 38);
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
-            // 
             // panelContent
             // 
             this.panelContent.BackColor = System.Drawing.SystemColors.ActiveCaption;
@@ -144,6 +110,43 @@
             this.panelContent.Name = "panelContent";
             this.panelContent.Size = new System.Drawing.Size(984, 493);
             this.panelContent.TabIndex = 1;
+            // 
+            // Item1PictureBox
+            // 
+            this.Item1PictureBox.Location = new System.Drawing.Point(571, 1);
+            this.Item1PictureBox.Name = "Item1PictureBox";
+            this.Item1PictureBox.Size = new System.Drawing.Size(46, 38);
+            this.Item1PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Item1PictureBox.TabIndex = 8;
+            this.Item1PictureBox.TabStop = false;
+            // 
+            // Item2PictureBox
+            // 
+            this.Item2PictureBox.Location = new System.Drawing.Point(754, 0);
+            this.Item2PictureBox.Name = "Item2PictureBox";
+            this.Item2PictureBox.Size = new System.Drawing.Size(46, 39);
+            this.Item2PictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Item2PictureBox.TabIndex = 7;
+            this.Item2PictureBox.TabStop = false;
+            // 
+            // MoneyPictureBox
+            // 
+            this.MoneyPictureBox.BackColor = System.Drawing.Color.Transparent;
+            this.MoneyPictureBox.Location = new System.Drawing.Point(935, 0);
+            this.MoneyPictureBox.Name = "MoneyPictureBox";
+            this.MoneyPictureBox.Size = new System.Drawing.Size(46, 39);
+            this.MoneyPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.MoneyPictureBox.TabIndex = 5;
+            this.MoneyPictureBox.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::Project1.Properties.Resources.Gemini_Generated_Image_wep1pkwep1pkwep1;
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(984, 38);
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
             // 
             // Form1
             // 

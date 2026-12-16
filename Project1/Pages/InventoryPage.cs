@@ -1,9 +1,12 @@
 ﻿using Project1.Entities.shopItems;
 using Project1.Pages;
 using Project1.Pages.Inventory_user_controls;
+using Project1.Pages.otherUserControls;
 using Project1.Services;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 namespace Project1.Pages
 {
@@ -12,6 +15,7 @@ namespace Project1.Pages
     {
         Form1 mainForm;
         private Player player;
+        private HeroAnimator _animator;
 
         public List<ShopItem> items = new List<ShopItem>();
         public InventoryPage(Player player, Form1 mainForm)
@@ -39,6 +43,32 @@ namespace Project1.Pages
             items.Add(GenerateItems.GenerateItem("HealingPotion", 15, 20));
             items.Add(GenerateItems.GenerateItem("DamagePotion", 15, 10));
 
+
+            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "animations");
+            _animator = new HeroAnimator(PlayerPictureBox, folder, mainForm);
+
+            for (int i = 0; i < 6; i++)
+            {
+                if (player.itemInv[i] == 1)
+                {
+                    slots[i].Visible = true;
+                }
+                Button button = slots[i].btnEquip;
+                ItemSlot slot = (ItemSlot)button.Parent;
+                button.Enabled = false;
+                EquipItem(items[i], slot);
+                button.Text = "Equipped";
+                slots[i].SetActive(false);
+                if (player.itemInv[i] <= 2)
+                {
+                    pictureBox1.Image = ItemsImages.ArmorImages[(player.itemInv[i])];
+                }
+                else if ((player.itemInv[i] <= 5))
+                {
+                    pictureBox2.Image = ItemsImages.WeaponImages[(player.itemInv[i] - 3)];
+                }
+
+            }
             loadTexturesAndInfo();
         }
 
@@ -69,8 +99,17 @@ namespace Project1.Pages
                 slot.Index = i;
                 slot.Width = 400;
                 slot.Margin = new Padding(0, 0, 0, 4);
+                Image itemImage = null;
+                if (i == 0)
+                {
+                    itemImage = ItemsImages.ArmorImages[i];
+                }
+                else if (i >= 3)
+                {
+                    itemImage = ItemsImages.WeaponImages[i - 3];
+                }
 
-                slot.SetItem("Item " + i, 10 * i, 100 * i, null);
+                slot.SetItem("Item " + i, 10 * i, 100 * i, itemImage);
                 slot.btnEquip.Click += EquipButton_Click;
 
                 slots.Add(slot);
@@ -106,6 +145,15 @@ namespace Project1.Pages
 
             EquipItem(this.items[slot.Index], slot);
             button.Text = "Equipped";
+
+            if (slot.Index <= 2)
+            {
+                pictureBox1.Image = ItemsImages.ArmorImages[slot.Index];
+            }
+            else if (slot.Index <= 5)
+            {
+                pictureBox2.Image = ItemsImages.WeaponImages[slot.Index - 3];
+            }
         }
 
         private void Unequip(ItemSlot slot)
@@ -120,6 +168,7 @@ namespace Project1.Pages
             {
                 player.setAttack(0);
             }
+            slot.btnEquip.Text = "Equip";
 
         }
 
@@ -141,5 +190,6 @@ namespace Project1.Pages
                 player.swordEquippedIndex = slot.Index;
             }
         }
+
     }
 }
