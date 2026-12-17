@@ -47,10 +47,8 @@ public class ShieldTimingController
 
         IsActive = true;
 
-        // Курсор стартує з лівого краю panelBar (локальний X = 0)
         _cursor.Left = 0;
 
-        // Зелена зона ставиться у випадкове місце всередині ширини panelBar
         int minLeft = 60;
         int maxLeft = _bar.Width - _perfectZone.Width - 60;
         if (maxLeft > minLeft)
@@ -105,7 +103,6 @@ public class ShieldTimingController
 
         _cursor.Left += _cursorSpeed;
 
-        // Перевіряємо правий край курсора відносно ширини panelBar
         if (_cursor.Right >= _bar.Width)
         {
             Finish(0.0);
