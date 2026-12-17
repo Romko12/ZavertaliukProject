@@ -32,6 +32,7 @@ namespace Project1.Pages
             items.Add(GenerateItems.GenerateItem("DiamondWeapon", 100, 35));
             items.Add(GenerateItems.GenerateItem("HealingPotion", 15, 20));
             items.Add(GenerateItems.GenerateItem("DamagePotion", 15, 10));
+            items.Add(GenerateItems.GenerateItem("Shield", 150, 0));
 
             Armor1PictureBox.Image = ItemsImages.ArmorImages[0];
             Armor2PictureBox.Image = ItemsImages.ArmorImages[1];
@@ -51,6 +52,7 @@ namespace Project1.Pages
             }
             Potion1PictureBox.Image = ItemsImages.PotionImages[0];
             Potion2PictureBox.Image = ItemsImages.PotionImages[1];
+            ShieldpictureBox.Image = Properties.Resources.Shield;
 
 
             this.player = player;
@@ -93,6 +95,8 @@ namespace Project1.Pages
             shopVisualsLoader(items[5], Weapon3Button, 5);
             shopVisualsLoader(items[6], Potion1Button, 6);
             shopVisualsLoader(items[7], Potion2Button, 7);
+            shopVisualsLoader(items[8], ShieldButton, 8);
+
         }
         private void shopVisualsLoader(ShopItem item, Button button, int ItemPlace /*1 - 6*/ )
         {
@@ -154,6 +158,16 @@ namespace Project1.Pages
         private void Potion2Button_Click(object sender, EventArgs e)
         {
             playerbuy(items[7], 7);
+        }
+
+        private void ShieldButton_Click(object sender, EventArgs e)
+        {
+            playerbuy(items[8], 8);
+        }
+
+        private void GetMoneybutton_Click(object sender, EventArgs e)
+        {
+            player.increaseMoney(1000);
         }
     }
 }

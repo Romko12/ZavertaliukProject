@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.progressBar1 = new System.Windows.Forms.ProgressBar();
             this.progressBar2 = new System.Windows.Forms.ProgressBar();
             this.LowDamageButton = new System.Windows.Forms.Button();
@@ -39,9 +40,14 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.richTextBox = new System.Windows.Forms.RichTextBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.panelBar = new System.Windows.Forms.Panel();
+            this.panelPerfectZone = new System.Windows.Forms.Panel();
+            this.panelCursor = new System.Windows.Forms.Panel();
+            this.timerDodge = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.EnemyPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PlayerPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panelBar.SuspendLayout();
             this.SuspendLayout();
             // 
             // progressBar1
@@ -103,6 +109,7 @@
             this.EnemyPictureBox.Location = new System.Drawing.Point(759, 50);
             this.EnemyPictureBox.Name = "EnemyPictureBox";
             this.EnemyPictureBox.Size = new System.Drawing.Size(199, 367);
+            this.EnemyPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.EnemyPictureBox.TabIndex = 2;
             this.EnemyPictureBox.TabStop = false;
             // 
@@ -144,11 +151,45 @@
             this.label1.TabIndex = 16;
             this.label1.Text = "Console";
             // 
+            // panelBar
+            // 
+            this.panelBar.BackColor = System.Drawing.Color.DimGray;
+            this.panelBar.Controls.Add(this.panelPerfectZone);
+            this.panelBar.Controls.Add(this.panelCursor);
+            this.panelBar.Location = new System.Drawing.Point(312, 438);
+            this.panelBar.Name = "panelBar";
+            this.panelBar.Size = new System.Drawing.Size(360, 20);
+            this.panelBar.TabIndex = 17;
+            this.panelBar.Visible = false;
+            // 
+            // panelPerfectZone
+            // 
+            this.panelPerfectZone.BackColor = System.Drawing.Color.LimeGreen;
+            this.panelPerfectZone.Location = new System.Drawing.Point(168, 0);
+            this.panelPerfectZone.Name = "panelPerfectZone";
+            this.panelPerfectZone.Size = new System.Drawing.Size(24, 20);
+            this.panelPerfectZone.TabIndex = 0;
+            this.panelPerfectZone.Visible = false;
+            // 
+            // panelCursor
+            // 
+            this.panelCursor.BackColor = System.Drawing.Color.White;
+            this.panelCursor.Location = new System.Drawing.Point(0, -3);
+            this.panelCursor.Name = "panelCursor";
+            this.panelCursor.Size = new System.Drawing.Size(10, 26);
+            this.panelCursor.TabIndex = 1;
+            this.panelCursor.Visible = false;
+            // 
+            // timerDodge
+            // 
+            this.timerDodge.Interval = 15;
+            // 
             // FightPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.panelBar);
             this.Controls.Add(this.richTextBox);
             this.Controls.Add(this.Potion2Button);
             this.Controls.Add(this.Potion1Button);
@@ -166,6 +207,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.EnemyPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PlayerPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panelBar.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -184,5 +226,9 @@
         private System.Windows.Forms.Button Potion2Button;
         private System.Windows.Forms.RichTextBox richTextBox;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel panelBar;
+        private System.Windows.Forms.Panel panelPerfectZone;
+        private System.Windows.Forms.Panel panelCursor;
+        private System.Windows.Forms.Timer timerDodge;
     }
 }

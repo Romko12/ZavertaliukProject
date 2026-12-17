@@ -48,6 +48,7 @@
             this.button9 = new System.Windows.Forms.Button();
             this.ShieldpictureBox = new System.Windows.Forms.PictureBox();
             this.ShieldButton = new System.Windows.Forms.Button();
+            this.GetMoneybutton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.Weapon1PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Weapon2PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Weapon3PictureBox)).BeginInit();
@@ -241,6 +242,17 @@
             this.ShieldButton.TabIndex = 18;
             this.ShieldButton.Text = "button4";
             this.ShieldButton.UseVisualStyleBackColor = true;
+            this.ShieldButton.Click += new System.EventHandler(this.ShieldButton_Click);
+            // 
+            // GetMoneybutton
+            // 
+            this.GetMoneybutton.Location = new System.Drawing.Point(40, 34);
+            this.GetMoneybutton.Name = "GetMoneybutton";
+            this.GetMoneybutton.Size = new System.Drawing.Size(119, 41);
+            this.GetMoneybutton.TabIndex = 20;
+            this.GetMoneybutton.Text = "GetMoney";
+            this.GetMoneybutton.UseVisualStyleBackColor = true;
+            this.GetMoneybutton.Click += new System.EventHandler(this.GetMoneybutton_Click);
             // 
             // ShopPage
             // 
@@ -248,6 +260,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Project1.Properties.Resources.Gemini_Generated_Image_lnjuwilnjuwilnju;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.Controls.Add(this.GetMoneybutton);
             this.Controls.Add(this.ShieldpictureBox);
             this.Controls.Add(this.ShieldButton);
             this.Controls.Add(this.button9);
@@ -308,5 +321,6 @@
         private System.Windows.Forms.Button button9;
         private System.Windows.Forms.PictureBox ShieldpictureBox;
         private System.Windows.Forms.Button ShieldButton;
+        private System.Windows.Forms.Button GetMoneybutton;
     }
 }

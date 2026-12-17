@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +17,15 @@ namespace Project1.Pages
         private Form1 mainForm;
         private Player player;
 
+        private readonly string[] _enemyGifFiles =
+        {
+            "enemy1.gif",
+            "enemy2.gif",
+            "enemy3.gif",
+            "enemy4.gif",
+            "Boss.gif"
+        };
+
         public MapPage(Form1 mainForm, Player player)
         {
             InitializeComponent();
@@ -26,98 +36,100 @@ namespace Project1.Pages
             this.mainForm = mainForm;
             this.player = player;
             EnableEnemyButtons();
+            InitEnemyButtonsVisual();
         }
 
-        private void Enemy1Button_Click(object sender, EventArgs e)
+        private void InitEnemyButtonsVisual()
         {
-            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
-            {
-                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
-            }
-            else
-            {
-                MapEnemyVal = 0;
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
-            }
-        }
+            Button[] buttons = { Enemy1Button, Enemy2Button, Enemy3Button, Enemy4Button, BossButton };
 
-        private void Enemy2Button_Click(object sender, EventArgs e)
-        {
-            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            if (this.player.enemyRevealed == null || this.player.enemyRevealed.Length < 5)
             {
-                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+                this.player.enemyRevealed = new bool[5];
             }
-            else
+
+            for (int i = 0; i < buttons.Length; i++)
             {
-                MapEnemyVal = 1;
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+                Button btn = buttons[i];
+                btn.Text = "";
+                btn.ImageAlign = ContentAlignment.MiddleCenter;
+                btn.BackgroundImage = null;
+
+                if (this.player.enemyRevealed[i])
+                {
+                    SetButtonGif(btn, _enemyGifFiles[i]);
+                }
+                else
+                {
+                    int w = Math.Max(16, btn.ClientSize.Width - 12);
+                    int h = Math.Max(16, btn.ClientSize.Height - 12);
+                    btn.Image = FitStaticImage(Properties.Resources.Unknown, w, h);
+                }
             }
         }
 
-        private void Enemy3Button_Click(object sender, EventArgs e)
+        private Image FitStaticImage(Image img, int width, int height)
         {
-            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            if (img == null || width <= 0 || height <= 0)
             {
-                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+                return img;
             }
-            else
-            {
-                MapEnemyVal = 2;
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
-            }
+
+            return new Bitmap(img, new Size(width, height));
         }
 
-        private void Enemy4Button_Click(object sender, EventArgs e)
+        private void SetButtonGif(Button btn, string gifFile)
         {
-            if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
+            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "animations");
+            if (!Directory.Exists(folder))
             {
-                MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+                folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "animations");
             }
-            else
+
+            string path = Path.Combine(folder, gifFile);
+            if (!File.Exists(path))
             {
-                MapEnemyVal = 3;
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
+                return;
             }
+
+            Image gif = Image.FromStream(new MemoryStream(File.ReadAllBytes(path)));
+            btn.BackgroundImage = null;
+            btn.Image = gif;
+            btn.ImageAlign = ContentAlignment.MiddleCenter;
+            btn.Text = "";
         }
 
-        private void BossButton_Click(object sender, EventArgs e)
+        private void StartEnemyFight(Button btn, int enemyIndex)
         {
+            this.player.enemyRevealed[enemyIndex] = true;
+            SetButtonGif(btn, _enemyGifFiles[enemyIndex]);
+
             if (this.mainForm.player.armorEquippedIndex < 0 || this.mainForm.player.swordEquippedIndex < 0)
             {
                 MessageBox.Show("Please equip both armor and a sword before fighting!", "Loadout Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 this.mainForm.panelContent.Controls.Clear();
                 this.mainForm.panelContent.Controls.Add(new InventoryPage(this.mainForm.player, this.mainForm));
+                return;
             }
-            else
-            {
-                MapEnemyVal = 4;
-                this.mainForm.panelContent.Controls.Clear();
-                this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
-                this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
-            }
+
+            MapEnemyVal = enemyIndex;
+            this.mainForm.panelContent.Controls.Clear();
+            this.mainForm.fightPage = new FightPage(this.mainForm.player, this.mainForm);
+            this.mainForm.panelContent.Controls.Add(this.mainForm.fightPage);
         }
+
+        private void Enemy1Button_Click(object sender, EventArgs e) => StartEnemyFight(Enemy1Button, 0);
+        private void Enemy2Button_Click(object sender, EventArgs e) => StartEnemyFight(Enemy2Button, 1);
+        private void Enemy3Button_Click(object sender, EventArgs e) => StartEnemyFight(Enemy3Button, 2);
+        private void Enemy4Button_Click(object sender, EventArgs e) => StartEnemyFight(Enemy4Button, 3);
+        private void BossButton_Click(object sender, EventArgs e) => StartEnemyFight(BossButton, 4);
 
         public int GetMapEnemyVal() => MapEnemyVal;
 
         private void EnableEnemyButtons()
         {
             if (this.mainForm.player.enemiesDeferated[0] == 1)
-            { 
+            {
                 Enemy2Button.Enabled = true;
             }
             if (this.mainForm.player.enemiesDeferated[1] == 1)

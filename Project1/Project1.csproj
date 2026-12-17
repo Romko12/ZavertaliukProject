@@ -128,6 +128,7 @@
     <Compile Include="Services\GenerateEnemies.cs" />
     <Compile Include="Services\HeroAnimator.cs" />
     <Compile Include="Services\ItemsImages.cs" />
+    <Compile Include="Services\ShieldTimingController.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -219,6 +220,8 @@
     <Content Include="Resources\LittleHealPotion.png" />
     <Content Include="Resources\LowDamage.png" />
     <Content Include="Resources\Money.png" />
+    <Content Include="Resources\Shield.png" />
+    <Content Include="Resources\Unknown.png" />
     <None Include="Resources\fight map.png" />
     <None Include="Resources\characterCreation.png" />
     <Content Include="animations\mage_attack.gif">

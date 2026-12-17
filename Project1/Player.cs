@@ -18,11 +18,12 @@ namespace Project1
         [JsonProperty] private int money = 0;
         [JsonProperty] private int HpotionCount = 0;
         [JsonProperty] private int DpotionCount = 0;
-        [JsonProperty] private Boolean shieldEquipped = false;
+        [JsonProperty] public Boolean shieldEquipped = false;
         [JsonProperty] public int armorEquippedIndex = -1;
         [JsonProperty] public int swordEquippedIndex = -1;
         [JsonProperty] public List<int> itemInv = new List<int> {0, 0, 0, 0, 0, 0, 0, 0, 0};
         [JsonProperty] public List<int> enemiesDeferated = new List<int> {0, 0, 0, 0, 0};
+        [JsonProperty] public bool[] enemyRevealed = new bool[5];
         public Player(string name) : base(name, 0)
         {
 
@@ -74,25 +75,14 @@ namespace Project1
         }
         public int getDPotionCount() => DpotionCount;
 
-        public void ToggleAditionalWeapon()
+        public void SetShieldEquipped(bool value)
         {
-            shieldEquipped = true;
+            shieldEquipped = value;
         }
 
-        public Image GetPlayerImage()
+        public bool IsShieldEquipped()
         {
-            if (skinIndex == 1)
-            {
-                return Image.FromFile("Resources/Player/Player" + skinIndex + "Shield.png");
-            }
-            else if (skinIndex == 2)
-            {
-                return Image.FromFile("Resources/Player/Player" + skinIndex + "Sword.png");
-            }
-            else
-            {
-                return null;
-            }
+            return shieldEquipped;
         }
     }
  }
