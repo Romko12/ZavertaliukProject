@@ -37,11 +37,11 @@ namespace Project1.Pages
             string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "animations");
             _animator = new HeroAnimator(PlayerPictureBox, folder, mainForm);
 
-            enemies.Add(GenerateEnemy("Enemy1test", 30, 45));
-            enemies.Add(GenerateEnemy("Tank", 40, 130));
-            enemies.Add(GenerateEnemy("Mage", 55, 145));
-            enemies.Add(GenerateEnemy("Tank", 65, 300));
-            enemies.Add(GenerateEnemy("Boss", 80, 500));
+            enemies.Add(GenerateEnemy("Random One", 30, 45));
+            enemies.Add(GenerateEnemy("Killer", 40, 130));
+            enemies.Add(GenerateEnemy("Fire arm", 55, 145));
+            enemies.Add(GenerateEnemy("Saitama", 65, 300));
+            enemies.Add(GenerateEnemy("immortal", 80, 500));
 
 
             items.Add(GenerateItems.GenerateItem("IronArmor", 0, 15));
